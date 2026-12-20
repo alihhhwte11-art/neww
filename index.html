@@ -224,9 +224,8 @@
     async function syncCloud() {
   document.getElementById('sync-status').innerText = 'جاري التحديث...';
   try {
-    const res = await fetch('https://github.com' + Date.now(), {
-      headers: { 'Accept': 'application/vnd.github.v3.raw' }
-    });
+    const res = await fetch('./codes.json?t=' + Date.now());
+
     if (!res.ok) throw new Error('رمز الخطأ: ' + res.status);
     const data = await res.json();
     if (Array.isArray(data) && data.length > 0) {
