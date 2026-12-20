@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>CodeVault Store - متجر الأكواد</title>
+  <style>
+    :root { --bg: #0b1120; --card: #1e293b; --primary: #3b82f6; --accent: #10b981; --text: #f8fafc; --muted: #94a3b8; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 85px; }
+
+    /* الهيدر وشريط البحث */
+    header {
+      background: rgba(15, 23, 42, 0.95); backdrop-filter: blur(10px);
+      padding: 18px 16px 14px; border-bottom: 1px solid #1e293b;
+      position: sticky; top: 0; z-index: 40;
+    }
+    .top-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    header h1 { font-size: 19px; font-weight: 800; color: #38bdf8; }
+    .status-dot { font-size: 11px; background: rgba(16,185,129,0.15); color: #34d399; padding: 4px 10px; border-radius: 20px; font-weight: 700; }
+
+    .search-box {
+      width: 100%; background: #1e293b; border: 1px solid #334155; color: #fff;
+      padding: 11px 14px; border-radius: 12px; font-size: 14px; outline: none;
+    }
+    .search-box:focus { border-color: var(--primary); }
+
+    /* التصنيفات */
+    .categories { display: flex; gap: 8px; overflow-x: auto; padding: 12px 16px; scrollbar-width: none; }
+    .categories::-webkit-scrollbar { display: none; }
+    .cat-btn {
+      background: var(--card); color: var(--muted); border: 1px solid #334155;
+      padding: 7px 14px; border-radius: 20px; font-size: 12px; font-weight: 700; white-space: nowrap;
+    }
+    .cat-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    /* بطاقات المشاريع مع المعاينة البصرية */
+    .container { max-width: 500px; margin: 0 auto; padding: 0 16px; }
+    .app-card {
+      background: var(--card); border-radius: 20px; overflow: hidden;
+      margin-bottom: 18px; border: 1px solid #334155; box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+    .visual-box {
+      height: 150px; width: 100%; background: #0f172a; position: relative;
+      overflow: hidden; border-bottom: 1px solid #334155;
+    }
+    .visual-box iframe {
+      width: 200%; height: 200%; border: none; transform: scale(0.5);
+      transform-origin: top left; pointer-events: none;
+    }
+    .fav-btn {
+      position: absolute; top: 10px; left: 10px; background: rgba(15,23,42,0.8);
+      border: 1px solid #334155; color: #fff; width: 34px; height: 34px;
+      border-radius: 50%; font-size: 16px; display: flex; align-items: center; justify-content: center;
+    }
+    .fav-btn.saved { color: #f43f5e; border-color: #f43f5e; }
+
+    .card-body { padding: 16px; }
+    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .card-title { font-size: 16px; font-weight: 800; }
+    .tag { background: #334155; color: #38bdf8; font-size: 10px; padding: 3px 8px; border-radius: 6px; font-weight: 700; }
+    .card-desc { font-size: 12px; color: var(--muted); margin-bottom: 14px; line-height: 1.5; }
+
+    .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .btn {
+      padding: 11px; border: none; border-radius: 12px; font-size: 13px; font-weight: 700;
+      display: flex; justify-content: center; align-items: center; gap: 6px;
+    }
+    .btn-try { background: rgba(59,130,246,0.15); color: #60a5fa; border: 1px solid rgba(59,130,246,0.3); }
+    .btn-get { background: var(--primary); color: #fff; }
+
+    /* نافذة التشغيل والكود */
+    .modal { position: fixed; inset: 0; background: #0b1120; z-index: 100; display: none; flex-direction: column; }
+    .modal.open { display: flex; }
+    .modal-head {
+      padding: 14px 18px; background: #1e293b; border-bottom: 1px solid #334155;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .close-btn { background: #ef4444; color: #fff; border: none; padding: 6px 14px; border-radius: 10px; font-weight: 700; font-size: 12px; }
+    .modal-body { flex: 1; padding: 14px; display: flex; flex-direction: column; overflow: hidden; }
+    #full-frame { width: 100%; flex: 1; border: none; border-radius: 16px; background: #fff; }
+    pre {
+      background: #020617; color: #38bdf8; padding: 14px; border-radius: 14px;
+      font-family: monospace; font-size: 12px; overflow: auto; flex: 1;
+      border: 1px solid #334155; direction: ltr; text-align: left; white-space: pre-wrap;
+    }
+    .copy-btn { background: var(--accent); color: #fff; border: none; padding: 14px; border-radius: 14px; font-size: 15px; font-weight: 800; margin-top: 10px; }
+
+    /* شريط التنقل */
+    nav {
+      position: fixed; bottom: 0; left: 0; right: 0; background: #1e293b;
+      display: flex; border-top: 1px solid #334155; height: 65px; z-index: 50;
+    }
+    nav button {
+      flex: 1; border: none; background: none; color: var(--muted); font-size: 12px; font-weight: 700;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+    }
+    nav button.active { color: #38bdf8; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="top-row">
+      <h1>CodeVault Store</h1>
+      <span class="status-dot" id="sync-status">جاهز بدون إنترنت</span>
+    </div>
+    <input type="text" class="search-box" id="searchInput" placeholder="ابحث عن مشروع (مثال: حاسبة، لعبة، دخول)..." oninput="applyFilters()" />
+  </header>
+
+  <div class="categories" id="catBar">
+    <button class="cat-btn active" onclick="setCat('all', this)">الكل</button>
+    <button class="cat-btn" onclick="setCat('apps', this)">تطبيقات مصغرة</button>
+    <button class="cat-btn" onclick="setCat('ui', this)">واجهات UI</button>
+    <button class="cat-btn" onclick="setCat('games', this)">ألعاب جاهزة</button>
+  </div>
+
+  <div class="container" id="apps-grid"></div>
+
+  <div class="modal" id="modal">
+    <div class="modal-head">
+      <strong id="modal-title" style="font-size: 14px;">معاينة</strong>
+      <button class="close-btn" onclick="closeModal()">إغلاق ✕</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+
+  <nav>
+    <button class="active" onclick="switchView('all', this)">
+      <span>🚀</span>
+      <span>المتجر</span>
+    </button>
+    <button onclick="switchView('fav', this)">
+      <span>❤️</span>
+      <span>المفضلة</span>
+    </button>
+  </nav>
+  <script>
+    // ضع هنا رابط ملف data.json الخاص بك على GitHub مستقبلاً لجلب آلاف الأكواد تلقائياً
+    const CLOUD_JSON_URL = "https://githubusercontent.com";
+
+
+    // مشاريع كاملة مدمجة افتراضياً للعمل فوراً بدون إنترنت
+    const defaultProjects = [
+      {
+        id: 101,
+        cat: 'apps',
+        title: 'حاسبة ذكية متكاملة (Calculator App)',
+        tag: 'تطبيق كامل',
+        desc: 'آلة حاسبة تفاعلية جاهزة للعمل والدمج في أي مشروع.',
+        code: `<style>
+  body { background:#0f172a; display:flex; justify-content:center; align-items:center; height:100vh; margin:0; font-family:sans-serif; }
+  .calc { background:#1e293b; padding:16px; border-radius:20px; width:240px; }
+  #disp { width:100%; height:45px; background:#0f172a; color:#38bdf8; border:none; border-radius:10px; text-align:right; padding:0 10px; font-size:22px; margin-bottom:10px; box-sizing:border-box; }
+  .keys { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; }
+  button { padding:12px; border:none; border-radius:10px; background:#334155; color:#fff; font-weight:bold; font-size:15px; }
+  .eq { background:#3b82f6; grid-column:span 2; }
+</style>
+<div class="calc">
+  <input id="disp" readonly value="0" />
+  <div class="keys">
+    <button onclick="disp.value=''">C</button><button onclick="disp.value+='/'">/</button><button onclick="disp.value+='*'">×</button><button onclick="disp.value=disp.value.slice(0,-1)">⌫</button>
+    <button onclick="disp.value+='7'">7</button><button onclick="disp.value+='8'">8</button><button onclick="disp.value+='9'">9</button><button onclick="disp.value+='-'">-</button>
+    <button onclick="disp.value+='4'">4</button><button onclick="disp.value+='5'">5</button><button onclick="disp.value+='6'">6</button><button onclick="disp.value+='+'">+</button>
+    <button onclick="disp.value+='1'">1</button><button onclick="disp.value+='2'">2</button><button onclick="disp.value+='3'">3</button><button class="eq" onclick="try{disp.value=eval(disp.value)}catch{disp.value='Error'}">=</button>
+  </div>
+</div>`
+      },
+      {
+        id: 102,
+        cat: 'games',
+        title: 'لعبة تخمين الأرقام السريعة',
+        tag: 'لعبة كاملة',
+        desc: 'لعبة ذكاء وتحدي مع عداد محاولات وتنبيهات فورية.',
+        code: `<style>
+  body { background:linear-gradient(135deg,#1e1b4b,#311042); color:#fff; font-family:sans-serif; display:flex; justify-content:center; align-items:center; height:100vh; margin:0; text-align:center; }
+  .box { background:rgba(255,255,255,0.1); padding:24px; border-radius:20px; width:260px; }
+  input { width:100%; padding:10px; border-radius:10px; border:none; text-align:center; font-size:18px; margin:10px 0; box-sizing:border-box; }
+  button { width:100%; padding:12px; background:#10b981; color:#fff; border:none; border-radius:10px; font-weight:bold; }
+</style>
+<div class="box">
+  <h3>خمن الرقم (1 - 20)</h3>
+  <input type="number" id="g" placeholder="اكتب رقمك" />
+  <button onclick="check()">تحقق</button>
+  <p id="msg" style="margin-top:10px;font-size:14px;"></p>
+</div>
+<script>
+  const secret = Math.floor(Math.random()*20)+1;
+  function check(){
+    const v = +document.getElementById('g').value;
+    const m = document.getElementById('msg');
+    if(v===secret) m.innerText = 'مبروك! إجابة صحيحة';
+    else m.innerText = v > secret ? 'الرقم أصغر من ذلك' : 'الرقم أكبر من ذلك';
+  }
+<\/script>`
+      },
+      {
+        id: 103,
+        cat: 'ui',
+        title: 'واجهة تسجيل دخول نيون عصرية',
+        tag: 'واجهة UI',
+        desc: 'شاشة دخول متكاملة مع تأثيرات تركيز وحقول أنيقة.',
+        code: `<style>
+  body { background:#090d16; color:#fff; font-family:sans-serif; display:flex; justify-content:center; align-items:center; height:100vh; margin:0; }
+  .card { background:#111827; padding:26px; border-radius:20px; border:1px solid #1f2937; width:270px; text-align:center; }
+  input { width:100%; padding:11px; margin:8px 0; background:#1f2937; border:1px solid #374151; color:#fff; border-radius:10px; box-sizing:border-box; }
+  button { width:100%; padding:12px; background:#3b82f6; color:#fff; border:none; border-radius:10px; font-weight:bold; margin-top:8px; }
+</style>
+<div class="card">
+  <h2 style="margin-top:0">تسجيل الدخول</h2>
+  <input type="email" placeholder="البريد الإلكتروني" />
+  <input type="password" placeholder="كلمة المرور" />
+  <button onclick="alert('تم الدخول!')">دخول</button>
+</div>`
+      }
+    ];
+
+    let allProjects = JSON.parse(localStorage.getItem('cv_projects')) || defaultProjects;
+    let favorites = JSON.parse(localStorage.getItem('cv_favs')) || [];
+    let currentCat = 'all';
+    let currentView = 'all';
+
+    // جلب الأكواد من السحابة (GitHub) إذا تم وضع الرابط وتخزينها للعمل بدون إنترنت
+    async function syncCloud() {
+  document.getElementById('sync-status').innerText = 'جاري التحديث...';
+  try {
+    const res = await fetch('https://github.com' + Date.now(), {
+      headers: { 'Accept': 'application/vnd.github.v3.raw' }
+    });
+    if (!res.ok) throw new Error('رمز الخطأ: ' + res.status);
+    const data = await res.json();
+    if (Array.isArray(data) && data.length > 0) {
+      allProjects = data;
+      localStorage.setItem('cv_projects', JSON.stringify(data));
+      document.getElementById('sync-status').innerText = `محدّث (${data.length} كود)`;
+      applyFilters();
+    }
+  } catch (e) {
+    document.getElementById('sync-status').innerText = 'فشل: ' + e.message;
+  }
+}
+
+
+    function renderGrid(list) {
+      const grid = document.getElementById('apps-grid');
+      grid.innerHTML = '';
+      if (list.length === 0) {
+        grid.innerHTML = '<p style="text-align:center; color:#64748b; padding:30px;">لا توجد نتائج مطابقة</p>';
+        return;
+      }
+      list.forEach(p => {
+        const isFav = favorites.includes(p.id);
+        const card = document.createElement('div');
+        card.className = 'app-card';
+        card.innerHTML = `
+          <div class="visual-box">
+            <iframe srcdoc="${p.code.replace(/"/g, '&quot;')}"></iframe>
+            <button class="fav-btn ${isFav ? 'saved' : ''}" onclick="toggleFav(${p.id})">♥</button>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <div class="card-title">${p.title}</div>
+              <span class="tag">${p.tag}</span>
+            </div>
+            <p class="card-desc">${p.desc}</p>
+            <div class="actions">
+              <button class="btn btn-try" onclick="openApp(${p.id})">تجربة حية</button>
+              <button class="btn btn-get" onclick="openSource(${p.id})">الكود المصدري</button>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function setCat(cat, btn) {
+      currentCat = cat;
+      document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      applyFilters();
+    }
+
+    function switchView(view, btn) {
+      currentView = view;
+      document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('catBar').style.display = view === 'fav' ? 'none' : 'flex';
+      applyFilters();
+    }
+
+    function applyFilters() {
+      const q = document.getElementById('searchInput').value.toLowerCase();
+      let filtered = allProjects;
+      if (currentView === 'fav') {
+        filtered = filtered.filter(p => favorites.includes(p.id));
+      } else if (currentCat !== 'all') {
+        filtered = filtered.filter(p => p.cat === currentCat);
+      }
+      if (q) {
+        filtered = filtered.filter(p => p.title.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q));
+      }
+      renderGrid(filtered);
+    }
+
+    function toggleFav(id) {
+      if (favorites.includes(id)) favorites = favorites.filter(f => f !== id);
+      else favorites.push(id);
+      localStorage.setItem('cv_favs', JSON.stringify(favorites));
+      applyFilters();
+    }
+
+    function openApp(id) {
+      const p = allProjects.find(x => x.id === id);
+      document.getElementById('modal-title').innerText = p.title;
+      document.getElementById('modal-body').innerHTML = `<iframe id="full-frame"></iframe>`;
+      document.getElementById('modal').classList.add('open');
+      document.getElementById('full-frame').srcdoc = p.code;
+    }
+
+    function openSource(id) {
+      const p = allProjects.find(x => x.id === id);
+      document.getElementById('modal-title').innerText = 'الكود الجاهز للنسخ';
+      const safe = p.code.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      document.getElementById('modal-body').innerHTML = `
+        <pre>${safe}</pre>
+        <button class="copy-btn" onclick="copyCode(${id})">نسخ الكود بالكامل</button>
+      `;
+      document.getElementById('modal').classList.add('open');
+    }
+
+    function copyCode(id) {
+      const p = allProjects.find(x => x.id === id);
+      navigator.clipboard.writeText(p.code).then(() => alert('تم نسخ الكود بنجاح!'));
+    }
+
+    function closeModal() { document.getElementById('modal').classList.remove('open'); }
+
+    applyFilters();
+    syncCloud();
+  </script>
+</body>
+</html>
