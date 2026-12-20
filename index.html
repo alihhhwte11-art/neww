@@ -310,12 +310,33 @@
     }
 
     function openApp(id) {
-      const p = allProjects.find(x => x.id === id);
-      document.getElementById('modal-title').innerText = p.title;
-      document.getElementById('modal-body').innerHTML = `<iframe id="full-frame"></iframe>`;
-      document.getElementById('modal').classList.add('open');
-      document.getElementById('full-frame').srcdoc = p.code;
-    }
+  const p = allProjects.find(x => x.id === id);
+  document.getElementById('modal-title').innerText = p.title;
+  document.getElementById('modal-body').innerHTML = `
+    <iframe id="full-frame" style="flex:1; min-height:45%;"></iframe>
+    <div id="editor-box" style="display:none; flex:1; flex-direction:column; margin-top:10px;">
+      <textarea id="live-code" oninput="document.getElementById('full-frame').srcdoc = this.value" style="flex:1; background:#020617; color:#38bdf8; border:1px solid #334155; border-radius:12px; padding:10px; font-family:monospace; font-size:12px; direction:ltr; resize:none;"></textarea>
+    </div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px;">
+      <button class="copy-btn" style="margin:0; background:#3b82f6;" onclick="toggleEditor()">تعديل الكود ✏️</button>
+      <button class="copy-btn" style="margin:0;" onclick="copyEditedCode()">نسخ المعدّل 📋</button>
+    </div>
+  `;
+  document.getElementById('modal').classList.add('open');
+  document.getElementById('full-frame').srcdoc = p.code;
+  document.getElementById('live-code').value = p.code;
+}
+
+function toggleEditor() {
+  const box = document.getElementById('editor-box');
+  box.style.display = box.style.display === 'none' ? 'flex' : 'none';
+}
+
+function copyEditedCode() {
+  const val = document.getElementById('live-code').value;
+  navigator.clipboard.writeText(val).then(() => alert('تم نسخ الكود المعدّل بنجاح! ✅'));
+}
+
 
     function openSource(id) {
   const p = allProjects.find(x => x.id === id);
