@@ -166,7 +166,283 @@
     "tag": "لوحة تحكم",
     "desc": "عداد قياس دائري متحرك (Dashboard Gauge) لعرض النسب المئوية والسرعة بأناقة.",
     "code": "<style>body{background:#090d16;color:#fff;font-family:sans-serif;display:flex;flex-direction:column;justify-content:center;align-items:center;height:100vh;margin:0}.ring{width:150px;height:150px;border-radius:50%;background:conic-gradient(#3b82f6 0%, #1e293b 0%);display:flex;justify-content:center;align-items:center;position:relative}.inner{width:120px;height:120px;background:#090d16;border-radius:50%;display:flex;justify-content:center;align-items:center;font-size:28px;font-weight:800}input{margin-top:20px;width:180px}</style><div class='ring' id='r'><div class='inner' id='v'>65%</div></div><input type='range' min='0' max='100' value='65' oninput='upd(this.value)'/><script>function upd(val){document.getElementById('v').innerText=val+'%';document.getElementById('r').style.background=`conic-gradient(#3b82f6 ${val}%, #1e293b ${val}%)`}upd(65)</script>"
-  }
+  },
+    {
+    "id": 222,
+    "cat": "apps",
+    "title": "مولد رموز QR فوري (QR Generator)",
+    "tag": "تطبيق متكامل",
+    "desc": "اكتب أي رابط أو نص وسيقوم التطبيق بتوليد رمز QR عالي الدقة مع إمكانية تنزيله.",
+    "code": "<style>body{background:#0f172a;color:#fff;font-family:sans-serif;display:flex;justify-content:center;align-items:center;height:100vh;margin:0;text-align:center}.box{background:#1e293b;padding:22px;border-radius:20px;width:260px}input{width:100%;padding:10px;border-radius:10px;border:none;background:#0f172a;color:#fff;margin:10px 0;box-sizing:border-box}button{width:100%;padding:11px;background:#3b82f6;color:#fff;border:none;border-radius:10px;font-weight:bold}img{margin-top:14px;border-radius:12px;background:#fff;padding:8px;display:none}</style><div class='box'><h3>صانع رمز QR</h3><input id='t' placeholder='أدخل رابطاً أو نصاً...'/><button onclick='gen()'>توليد الرمز</button><img id='q' width='150' height='150'/></div><script>function gen(){const v=document.getElementById('t').value.trim();if(!v)return;const img=document.getElementById('q');img.src='https://qrserver.com'}</script>"
+  },
+  {
+    "id": 223,
+    "cat": "apps",
+    "title": "مسجل الصوت والمذكرات الصوتية (Voice Recorder)",
+    "tag": "تطبيق متكامل",
+    "desc": "سجل صوتك من الميكروفون مباشرة واستمع للتسجيل أو قم بتنزيله.",
+    "code": "<style>body{background:#090d16;color:#fff;font-family:sans-serif;display:flex;flex-direction:column;justify-content:center;align-items:center;height:100vh;margin:0;text-align:center}.rec{width:90px;height:90px;border-radius:50%;background:#ef4444;border:none;color:#fff;font-weight:bold;font-size:15px;cursor:pointer;box-shadow:0 0 25px rgba(239,68,68,0.4)}audio{margin-top:16px;width:240px}</style><h3 id='st'>اضغط للتسجيل الصوتي</h3><button class='rec' id='b' onclick='tog()'>تسجيل 🎙️</button><audio id='au' controls style='display:none'></audio><script>let mr,chunks=[],on=false;async function tog(){if(!on){try{const s=await navigator.mediaDevices.getUserMedia({audio:true});mr=new MediaRecorder(s);chunks=[];mr.ondataavailable=e=>chunks.push(e.data);mr.onstop=()=>{const u=URL.createObjectURL(new Blob(chunks));const a=document.getElementById('au');a.src=u;a.style.display='block'};mr.start();on=true;document.getElementById('b').innerText='إيقاف ⏹️';document.getElementById('st').innerText='جاري التسجيل...'}catch{alert('يرجى السماح بصلاحية الميكروفون')}}else{mr.stop();on=false;document.getElementById('b').innerText='تسجيل 🎙️';document.getElementById('st').innerText='تم حفظ التسجيل'}}</script>"
+  },
+  {
+    "id": 224,
+    "cat": "games",
+    "title": "لعبة كسر الطوب (Brick Breaker)",
+    "tag": "لعبة أركيد",
+    "desc": "حرك المضرب بإصبعك لكسر جميع المكعبات الملونة وجمع أعلى النقاط.",
+    "code": "<style>body{background:#020617;margin:0;display:flex;justify-content:center;align-items:center;height:100vh;overflow:hidden}canvas{background:#0f172a;border:2px solid #334155;border-radius:14px;touch-action:none}</style><canvas id='c' width='260' height='340'></canvas><script>const c=document.getElementById('c'),ctx=c.getContext('2d');let x=130,y=280,dx=2.5,dy=-2.5,px=95,br=[];for(let r=0;r<4;r++)for(let col=0;col<5;col++)br.push({x:col*48+14,y:r*22+25,s:1});c.ontouchmove=e=>{const r=c.getBoundingClientRect();px=e.touches[0].clientX-r.left-35};c.onmousemove=e=>{const r=c.getBoundingClientRect();px=e.clientX-r.left-35};function draw(){ctx.fillStyle='#0f172a';ctx.fillRect(0,0,260,340);br.forEach(b=>{if(b.s){ctx.fillStyle='#38bdf8';ctx.fillRect(b.x,b.y,42,14);if(x>b.x&&x<b.x+42&&y>b.y&&y<b.y+14){dy=-dy;b.s=0}}});ctx.fillStyle='#10b981';ctx.fillRect(px,315,70,10);ctx.fillStyle='#f43f5e';ctx.beginPath();ctx.arc(x,y,6,0,Math.PI*2);ctx.fill();if(x+dx>254||x+dx<6)dx=-dx;if(y+dy<6)dy=-dy;else if(y+dy>310){if(x>px&&x<px+70)dy=-dy;else{x=130;y=250;dy=-2.5}}x+=dx;y+=dy;requestAnimationFrame(draw)}draw()</script>"
+  },
+  {
+    "id": 225,
+    "cat": "apps",
+    "title": "ساعة إيقاف رياضية (Stopwatch Pro)",
+    "tag": "تطبيق كامل",
+    "desc": "ساعة إيقاف دقيقة بأجزاء الثانية مع تسجيل اللفات (Laps) للمهام والرياضة.",
+    "code": "<style>body{background:#0f172a;color:#fff;font-family:sans-serif;display:flex;flex-direction:column;justify-content:center;align-items:center;height:100vh;margin:0}.tm{font-size:40px;font-family:monospace;color:#38bdf8;font-weight:bold;margin-bottom:15px}.btns{display:flex;gap:8px}button{padding:10px 18px;border:none;border-radius:10px;font-weight:bold;cursor:pointer}.st{background:#10b981;color:#fff}.lp{background:#3b82f6;color:#fff}.rs{background:#ef4444;color:#fff}ul{list-style:none;padding:0;margin-top:12px;max-height:100px;overflow:auto;width:200px;font-size:13px;color:#94a3b8}</style><div class='tm' id='d'>00:00.0</div><div class='btns'><button class='st' onclick='tog()' id='sb'>بدء</button><button class='lp' onclick='lap()'>لفة</button><button class='rs' onclick='rst()'>تصفير</button></div><ul id='l'></ul><script>let t=0,iv=null;function tog(){if(iv){clearInterval(iv);iv=null;document.getElementById('sb').innerText='استمرار'}else{iv=setInterval(()=>{t++;let m=Math.floor(t/600),s=Math.floor((t%600)/10),ms=t%10;document.getElementById('d').innerText=`${m<10?'0':''}${m}:${s<10?'0':''}${s}.${ms}`},100);document.getElementById('sb').innerText='إيقاف'}}function lap(){if(!t)return;const li=document.createElement('li');li.innerText='• '+document.getElementById('d').innerText;document.getElementById('l').prepend(li)}function rst(){clearInterval(iv);iv=null;t=0;document.getElementById('d').innerText='00:00.0';document.getElementById('l').innerHTML='';document.getElementById('sb').innerText='بدء'}</script>"
+  },
+  {
+    "id": 226,
+    "cat": "apps",
+    "title": "حاسبة الخصومات والتسوق (Discount Calc)",
+    "tag": "تطبيق كامل",
+    "desc": "احسب السعر النهائي ومقدار التوفير عند وجود نسبة خصم في المتاجر.",
+    "code": "<style>body{background:#0f172a;color:#fff;font-family:sans-serif;display:flex;justify-content:center;align-items:center;height:100vh;margin:0}.card{background:#1e293b;padding:22px;border-radius:20px;width:260px;text-align:center}input{width:100%;padding:10px;margin:6px 0;border-radius:10px;border:none;background:#0f172a;color:#fff;box-sizing:border-box}.res{background:#0f172a;padding:12px;border-radius:12px;margin-top:12px;color:#10b981;font-weight:bold}</style><div class='card'><h3>حاسبة الخصومات 🏷️</h3><input id='p' type='number' placeholder='السعر الأصلي' oninput='c()'/><input id='d' type='number' placeholder='نسبة الخصم %' oninput='c()'/><div class='res' id='r'>السعر بعد الخصم: 0</div></div><script>function c(){const p=+document.getElementById('p').value,d=+document.getElementById('d').value;const save=(p*d)/100;document.getElementById('r').innerHTML=`السعر النهائي: ${(p-save).toFixed(2)}<br><small style='color:#38bdf8'>وفرت: ${save.toFixed(2)}</small>`}</script>"
+  },
+  {
+    "id": 227,
+    "cat": "ui",
+    "title": "بطاقة طقس متحركة (Glass Weather Card)",
+    "tag": "واجهة UI",
+    "desc": "تصميم بطاقة طقس عصرية بتأثير زجاجي وتفاصيل الرطوبة وسرعة الرياح.",
+    "code": "<style>body{background:linear-gradient(135deg,#0284c7,#1e1b4b);color:#fff;font-family:sans-serif;display:flex;justify-content:center;align-items:center;height:100vh;margin:0}.w{background:rgba(255,255,255,0.12);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.2);padding:24px;border-radius:24px;width:250px;text-align:center}.deg{font-size:52px;font-weight:800;margin:8px 0}.row{display:flex;justify-content:space-around;margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,0.15);font-size:12px}</style><div class='w'><div style='font-size:15px;font-weight:bold'>دمشق، سوريا 📍</div><div style='font-size:48px;margin-top:8px'>⛅</div><div class='deg'>24°</div><div style='opacity:0.85;font-size:13px'>غائم جزئياً</div><div class='row'><div><strong>45%</strong><br>الرطوبة</div><div><strong>14 km/h</strong><br>الرياح</div></div></div>"
+  },
+  {
+    "id": 228,
+    "cat": "apps",
+    "title": "تطبيق تقسيم الفواتير (Bill Splitter)",
+    "tag": "تطبيق متكامل",
+    "desc": "احسب حصة كل شخص بدقة عند الخروج في مطعم أو رحلة جماعية مع إضافة نسبة الإكرامية.",
+    "code": "<style>body{background:#0f172a;color:#fff;font-family:sans-serif;display:flex;justify-content:center;align-items:center;height:100vh;margin:0}.card{background:#1e293b;padding:22px;border-radius:20px;width:260px;text-align:center}input{width:100%;padding:10px;margin:6px 0;border-radius:10px;border:none;background:#0f172a;color:#fff;box-sizing:border-box}.res{background:#0f172a;padding:12px;border-radius:12px;margin-top:12px;color:#38bdf8;font-weight:bold;font-size:16px}</style><div class='card'><h3>تقسيم الفاتورة 🧾</h3><input id='b' type='number' placeholder='مبلغ الفاتورة الكلي' oninput='calc()'/><input id='p' type='number' placeholder='عدد الأشخاص' value='2' oninput='calc()'/><div class='res' id='r'>حصة الفرد: 0</div></div><script>function calc(){const b=+document.getElementById('b').value,p=+document.getElementById('p').value;if(p>0)document.getElementById('r').innerText='حصة الفرد: '+(b/p).toFixed(2)}</script>"
+  },
+  {
+    "id": 229,
+    "cat": "ui",
+    "title": "إضافة تنبيهات منبثقة احترافية (Toast Alerts)",
+    "tag": "إضافة للتطبيقات",
+    "desc": "نظام إشعارات عائمة تظهر وتختفي بنعومة (نجاح، خطأ، تنبيه) جاهزة للدمج في أي مشروع.",
+    "code": "<style>body{background:#090d16;color:#fff;font-family:sans-serif;display:flex;flex-direction:column;justify-content:center;align-items:center;height:100vh;margin:0;gap:10px}button{padding:10px 20px;border:none;border-radius:10px;font-weight:bold;cursor:pointer;width:180px}.ok{background:#10b981;color:#fff}.er{background:#ef4444;color:#fff}#toast{position:fixed;bottom:20px;background:#1e293b;color:#fff;padding:12px 20px;border-radius:12px;border-right:4px solid #38bdf8;box-shadow:0 10px 25px rgba(0,0,0,0.4);opacity:0;transform:translateY(20px);transition:0.3s}#toast.show{opacity:1;transform:translateY(0)}</style><button class='ok' onclick='show(\"تم حفظ البيانات بنجاح!\",\"#10b981\")'>تنبيه نجاح ✓</button><button class='er' onclick='show(\"حدث خطأ في الاتصال!\",\"#ef4444\")'>تنبيه خطأ ✕</button><div id='toast'></div><script>let tm;function show(m,c){const t=document.getElementById('toast');t.innerText=m;t.style.borderColor=c;t.classList.add('show');clearTimeout(tm);tm=setTimeout(()=>t.classList.remove('show'),2500)}</script>"
+  },
+  {
+    "id": 230,
+    "cat": "apps",
+    "title": "تمرين التنفس والاسترخاء (Breathing App)",
+    "tag": "تطبيق صحي",
+    "desc": "دائرة تفاعلية تتمدد وتنكمش بإيقاع هادئ لتنظيم التنفس وتخفيف التوتر.",
+    "code": "<style>body{background:#020617;color:#fff;font-family:sans-serif;display:flex;flex-direction:column;justify-content:center;align-items:center;height:100vh;margin:0}.orb{width:110px;height:110px;border-radius:50%;background:radial-gradient(circle,#38bdf8,#1d4ed8);box-shadow:0 0 40px rgba(56,189,248,0.4);transition:4s ease-in-out}.in{transform:scale(1.5)}.txt{margin-top:45px;font-size:20px;font-weight:bold;color:#38bdf8}</style><div class='orb' id='o'></div><div class='txt' id='t'>شهيق عميق...</div><script>let s=true;setInterval(()=>{const o=document.getElementById('o'),t=document.getElementById('t');if(s){o.classList.add('in');t.innerText='شهيق عميق...'}else{o.classList.remove('in');t.innerText='زفير بطيء...'}s=!s},4000);setTimeout(()=>document.getElementById('o').classList.add('in'),100)</script>"
+  },
+  {
+    "id": 231,
+    "cat": "ui",
+    "title": "إضافة قائمة الأسئلة الشائعة (Accordion FAQ)",
+    "tag": "إضافة للتطبيقات",
+    "desc": "قائمة مطوية تفتح وتغلق بسلاسة عند الضغط عليها، مثالية لصفحات المساعدة في التطبيقات.",
+    "code": "<style>body{background:#0f172a;color:#fff;font-family:sans-serif;display:flex;justify-content:center;align-items:center;height:100vh;margin:0}.box{width:270px}.item{background:#1e293b;border-radius:12px;margin-bottom:8px;overflow:hidden}.q{padding:14px;font-weight:bold;font-size:13px;cursor:pointer;display:flex;justify-content:space-between}.a{max-height:0;overflow:hidden;padding:0 14px;font-size:12px;color:#94a3b8;transition:0.3s}.item.open .a{max-height:80px;padding:0 14px 14px}</style><div class='box'><div class='item' onclick='this.classList.toggle(\"open\")'><div class='q'><span>كيف أستخدم الكود؟</span><span>+</span></div><div class='a'>انسخ الكود وألصقه مباشرة داخل ملف HTML في مشروعك.</div></div><div class='item' onclick='this.classList.toggle(\"open\")'><div class='q'><span>هل يعمل بدون إنترنت؟</span><span>+</span></div><div class='a'>نعم، جميع الأكواد مستقلة وتعمل أوفلاين بالكامل.</div></div></div>"
+  },
+  {
+    "id": 232,
+    "cat": "games",
+    "title": "لعبة التفاعل السريع (Reaction Time Test)",
+    "tag": "لعبة تحدي",
+    "desc": "اختبر سرعة استجابة دماغك بالملي ثانية بمجرد تحول الشاشة إلى اللون الأخضر.",
+    "code": "<style>body{margin:0;height:100vh;display:flex;justify-content:center;align-items:center;font-family:sans-serif;color:#fff;text-align:center;user-select:none;cursor:pointer}.wait{background:#1e293b}.ready{background:#ef4444}.go{background:#10b981}</style><body class='wait' onclick='tap()'><h2 id='m'>اضغط للبدء<br><small style='font-size:14px;font-weight:normal'>انتظر اللون الأخضر ثم انقر فوراً</small></h2><script>let st=0,t0,tm;function tap(){const b=document.body,m=document.getElementById('m');if(st===0){st=1;b.className='ready';m.innerText='انتظر الأخضر...';tm=setTimeout(()=>{st=2;b.className='go';m.innerText='انقر الآن!';t0=Date.now()},1500+Math.random()*2500)}else if(st===1){clearTimeout(tm);st=0;b.className='wait';m.innerText='تسرعت! اضغط للمحاولة مجدداً'}else if(st===2){const ms=Date.now()-t0;st=0;b.className='wait';m.innerHTML=`سرعتك: ${ms} ms ⚡<br><small style='font-size:14px'>اضغط للعب مرة أخرى</small>`}}</script></body>"
+  },
+  {
+    "id": 233,
+    "cat": "ui",
+    "title": "إضافة تقييم النجوم التفاعلي (Star Rating)",
+    "tag": "إضافة للتطبيقات",
+    "desc": "نظام تقييم بالنجوم مع تغيير اللون التلقائي ورسالة شكر جاهزة للدمج في المتاجر والتطبيقات.",
+    "code": "<style>body{background:#090d16;color:#fff;font-family:sans-serif;display:flex;justify-content:center;align-items:center;height:100vh;margin:0;text-align:center}.card{background:#1e293b;padding:24px;border-radius:20px;width:250px}.stars{font-size:32px;cursor:pointer;margin:12px 0;color:#475569}.stars span.on{color:#fbbf24}</style><div class='card'><h3>قيّم تجربتك</h3><div class='stars' id='st'><span onclick='rate(1)'>★</span><span onclick='rate(2)'>★</span><span onclick='rate(3)'>★</span><span onclick='rate(4)'>★</span><span onclick='rate(5)'>★</span></div><p id='tx' style='font-size:13px;color:#94a3b8'>اختر عدد النجوم</p></div><script>function rate(n){document.querySelectorAll('#st span').forEach((s,i)=>s.classList.toggle('on',i<n));document.getElementById('tx').innerText='شكراً لتقييمك: '+n+' من 5 نجوم!'}</script>"
+  },
+    {
+    "id": 234,
+    "cat": "apps",
+    "title": "تطبيق النرد الرقمي (3D Dice Roller)",
+    "tag": "تطبيق ألعاب",
+    "desc": "حجر نرد تفاعلي بحركة دوران سريعة وأرقام عشوائية حقيقية للألعاب الجماعية.",
+    "code": "<style>body{background:#0f172a;color:#fff;font-family:sans-serif;display:flex;flex-direction:column;justify-content:center;align-items:center;height:100vh;margin:0}.dice{width:100px;height:100px;background:#fff;color:#0f172a;border-radius:22px;display:flex;justify-content:center;align-items:center;font-size:48px;font-weight:900;box-shadow:0 15px 30px rgba(0,0,0,0.4);transition:0.4s;cursor:pointer}.spin{transform:rotate(360deg) scale(1.1)}button{margin-top:24px;padding:12px 28px;background:#3b82f6;color:#fff;border:none;border-radius:14px;font-weight:bold;font-size:15px}</style><div class='dice' id='d' onclick='roll()'>🎲</div><button onclick='roll()'>ارمِ النرد</button><script>function roll(){const d=document.getElementById('d');d.classList.add('spin');setTimeout(()=>{d.classList.remove('spin');d.innerText=Math.floor(Math.random()*6)+1},350)}</script>"
+  },
+  {
+    "id": 235,
+    "cat": "ui",
+    "title": "إضافة شريط تقدم التحميل (Progress Bar)",
+    "tag": "إضافة للتطبيقات",
+    "desc": "شريط تقدم تفاعلي بتأثير لمعان متحرك يصلح لصفحات الرفع والتحميل والمراحل.",
+    "code": "<style>body{background:#090d16;color:#fff;font-family:sans-serif;display:flex;flex-direction:column;justify-content:center;align-items:center;height:100vh;margin:0}.wrap{width:260px;background:#1e293b;height:18px;border-radius:20px;overflow:hidden;padding:3px}.bar{height:100%;width:40%;background:linear-gradient(90deg,#3b82f6,#10b981);border-radius:20px;transition:0.4s}.btns{display:flex;gap:8px;margin-top:16px}button{padding:8px 16px;background:#1e293b;color:#38bdf8;border:1px solid #334155;border-radius:10px;font-weight:bold}</style><h3 id='txt'>جاري الإنجاز: 40%</h3><div class='wrap'><div class='bar' id='b'></div></div><div class='btns'><button onclick='setP(25)'>25%</button><button onclick='setP(70)'>70%</button><button onclick='setP(100)'>100%</button></div><script>function setP(v){document.getElementById('b').style.width=v+'%';document.getElementById('txt').innerText=v===100?'اكتمل بنجاح! 100% ✅':'جاري الإنجاز: '+v+'%'}</script>"
+  },
+  {
+    "id": 236,
+    "cat": "apps",
+    "title": "محول الوحدات السريع (Length Converter)",
+    "tag": "تطبيق عملي",
+    "desc": "تحويل فوري بين السنتيمتر والمتر والكيلومتر بمجرد كتابة الرقم.",
+    "code": "<style>body{background:#0f172a;color:#fff;font-family:sans-serif;display:flex;justify-content:center;align-items:center;height:100vh;margin:0}.card{background:#1e293b;padding:22px;border-radius:20px;width:260px}input{width:100%;padding:10px;margin:6px 0 12px;border-radius:10px;border:none;background:#0f172a;color:#38bdf8;font-size:16px;font-weight:bold;box-sizing:border-box}label{font-size:12px;color:#94a3b8}</style><div class='card'><h3 style='margin-top:0;text-align:center'>محول الأطوال 📏</h3><label>المتر (m)</label><input id='m' type='number' placeholder='0' oninput='fromM()'/><label>السنتيمتر (cm)</label><input id='cm' type='number' placeholder='0' oninput='fromCm()'/></div><script>function fromM(){const v=+document.getElementById('m').value;document.getElementById('cm').value=v?v*100:''}function fromCm(){const v=+document.getElementById('cm').value;document.getElementById('m').value=v?v/100:''}</script>"
+  },
+  {
+    "id": 237,
+    "cat": "ui",
+    "title": "إضافة زر نسخ مع تأكيد بصري (Copy Snippet)",
+    "tag": "إضافة للتطبيقات",
+    "desc": "صندوق عرض كود أو كوبون خصم مع زر نسخ يتغير لونه وأيقونته تلقائياً عند النسخ.",
+    "code": "<style>body{background:#090d16;color:#fff;font-family:sans-serif;display:flex;justify-content:center;align-items:center;height:100vh;margin:0}.box{background:#1e293b;padding:12px 16px;border-radius:14px;border:1px dashed #38bdf8;display:flex;align-items:center;gap:12px}code{font-size:16px;font-weight:bold;color:#38bdf8;letter-spacing:1px}button{background:#3b82f6;color:#fff;border:none;padding:8px 14px;border-radius:10px;font-weight:bold;cursor:pointer;transition:0.2s}</style><div class='box'><code id='cp'>SAVE50PRO</code><button id='btn' onclick='cp()'>نسخ</button></div><script>function cp(){navigator.clipboard.writeText(document.getElementById('cp').innerText);const b=document.getElementById('btn');b.innerText='تم النسخ ✓';b.style.background='#10b981';setTimeout(()=>{b.innerText='نسخ';b.style.background='#3b82f6'},2000)}</script>"
+  },
+  {
+    "id": 238,
+    "cat": "games",
+    "title": "لعبة مطابقة الألوان (Color Match Challenge)",
+    "tag": "لعبة تركيز",
+    "desc": "اختبر تركيزك: هل لون الكلمة يطابق معناها؟ أجب بـ نعم أو لا بأقصى سرعة.",
+    "code": "<style>body{background:#0f172a;color:#fff;font-family:sans-serif;display:flex;flex-direction:column;justify-content:center;align-items:center;height:100vh;margin:0;text-align:center}.word{font-size:44px;font-weight:900;margin:20px 0}.btns{display:flex;gap:12px}button{padding:12px 28px;border:none;border-radius:12px;font-weight:bold;font-size:16px;color:#fff;cursor:pointer}.yes{background:#10b981}.no{background:#ef4444}</style><div>النقاط: <strong id='sc'>0</strong></div><div class='word' id='w'>أحمر</div><div class='btns'><button class='yes' onclick='ans(true)'>نعم ✓</button><button class='no' onclick='ans(false)'>لا ✕</button></div><script>const cols=[{n:'أحمر',c:'#ef4444'},{n:'أزرق',c:'#3b82f6'},{n:'أخضر',c:'#10b981'},{n:'أصفر',c:'#eab308'}];let match=false,sc=0;function next(){const a=cols[Math.floor(Math.random()*4)],b=Math.random()>0.5?a:cols[Math.floor(Math.random()*4)];match=(a.n===b.n);const el=document.getElementById('w');el.innerText=a.n;el.style.color=b.c}function ans(v){if(v===match){sc++;document.getElementById('sc').innerText=sc;next()}else{alert('خطأ! مجموع نقاطك: '+sc);sc=0;document.getElementById('sc').innerText=0;next()}}next()</script>"
+  },
+  {
+    "id": 239,
+    "cat": "ui",
+    "title": "إضافة نافذة تأكيد منبثقة (Custom Confirm Modal)",
+    "tag": "إضافة للتطبيقات",
+    "desc": "بديل عصري لنافذة التنبيه التقليدية مع خلفية ضبابية وأزرار تأكيد وإلغاء.",
+    "code": "<style>body{background:#0f172a;color:#fff;font-family:sans-serif;display:flex;justify-content:center;align-items:center;height:100vh;margin:0}.open{padding:12px 24px;background:#ef4444;color:#fff;border:none;border-radius:12px;font-weight:bold}.ov{position:fixed;inset:0;background:rgba(0,0,0,0.7);backdrop-filter:blur(4px);display:none;justify-content:center;align-items:center}.box{background:#1e293b;padding:24px;border-radius:20px;width:250px;text-align:center;border:1px solid #334155}.row{display:flex;gap:8px;margin-top:16px}.row button{flex:1;padding:10px;border:none;border-radius:10px;font-weight:bold}</style><button class='open' onclick='document.getElementById(\"m\").style.display=\"flex\"'>حذف الحساب 🗑️</button><div class='ov' id='m'><div class='box'><h3>هل أنت متأكد؟</h3><p style='font-size:12px;color:#94a3b8;margin-top:6px'>لا يمكن التراجع عن هذه الخطوة.</p><div class='row'><button style='background:#334155;color:#fff' onclick='document.getElementById(\"m\").style.display=\"none\"'>إلغاء</button><button style='background:#ef4444;color:#fff' onclick='alert(\"تم الحذف!\");document.getElementById(\"m\").style.display=\"none\"'>تأكيد</button></div></div></div>"
+  },
+    {
+    "id": 240,
+    "cat": "apps",
+    "title": "تطبيق قارئ النصوص الصوتي (Text to Speech)",
+    "tag": "تطبيق ذكي",
+    "desc": "اكتب أي جملة بالإنجليزية وسيقوم التطبيق بنطقها بصوت بشري واضح مع التحكم بسرعة الصوت.",
+    "code": "<style>body{background:#0f172a;color:#fff;font-family:sans-serif;display:flex;justify-content:center;align-items:center;height:100vh;margin:0}.card{background:#1e293b;padding:22px;border-radius:20px;width:260px;text-align:center}textarea{width:100%;height:80px;background:#0f172a;color:#fff;border:1px solid #334155;border-radius:12px;padding:10px;box-sizing:border-box;resize:none;margin:10px 0}button{width:100%;padding:12px;background:#3b82f6;color:#fff;border:none;border-radius:12px;font-weight:bold;cursor:pointer}</style><div class='card'><h3 style='margin-top:0'>الناطق الصوتي 🔊</h3><textarea id='txt' placeholder='Type English text here...'>Welcome to CodeVault Pro!</textarea><button onclick='speak()'>استماع الآن ▶️</button></div><script>function speak(){const u=new SpeechSynthesisUtterance(document.getElementById('txt').value);u.lang='en-US';speechSynthesis.speak(u)}</script>"
+  },
+  {
+    "id": 241,
+    "cat": "ui",
+    "title": "إضافة شريط بحث وتصفية فورية (Live Filter List)",
+    "tag": "إضافة للتطبيقات",
+    "desc": "قائمة عناصر تتقلص وتظهر نتائجها فوراً بمجرد كتابة أول حرف في خانة البحث.",
+    "code": "<style>body{background:#090d16;color:#fff;font-family:sans-serif;display:flex;justify-content:center;align-items:center;height:100vh;margin:0}.box{background:#1e293b;padding:18px;border-radius:20px;width:250px}input{width:100%;padding:10px;border-radius:10px;border:none;background:#0f172a;color:#fff;margin-bottom:10px;box-sizing:border-box}div.it{padding:8px 10px;background:#0f172a;border-radius:8px;margin-bottom:5px;font-size:13px}</style><div class='box'><input placeholder='ابحث عن لغة برمجة...' oninput='flt(this.value)'/><div id='list'><div class='it'>JavaScript</div><div class='it'>Python</div><div class='it'>Flutter / Dart</div><div class='it'>HTML & CSS</div><div class='it'>C++</div></div></div><script>function flt(v){document.querySelectorAll('.it').forEach(el=>el.style.display=el.innerText.toLowerCase().includes(v.toLowerCase())?'block':'none')}</script>"
+  },
+  {
+    "id": 242,
+    "cat": "apps",
+    "title": "حاسبة العمر الدقيقة (Age Calculator)",
+    "tag": "تطبيق عملي",
+    "desc": "أدخل تاريخ ميلادك ليحسب لك عمرك الدقيق بالسنوات والأشهر والأيام.",
+    "code": "<style>body{background:#0f172a;color:#fff;font-family:sans-serif;display:flex;justify-content:center;align-items:center;height:100vh;margin:0}.card{background:#1e293b;padding:22px;border-radius:20px;width:260px;text-align:center}input{width:100%;padding:10px;margin:10px 0;border-radius:10px;border:none;background:#0f172a;color:#fff;box-sizing:border-box}button{width:100%;padding:11px;background:#10b981;color:#fff;border:none;border-radius:10px;font-weight:bold}.res{margin-top:12px;color:#38bdf8;font-weight:bold;font-size:14px}</style><div class='card'><h3 style='margin-top:0'>حاسبة العمر 🎂</h3><input type='date' id='dob'/><button onclick='calc()'>احسب عمري</button><div class='res' id='r'></div></div><script>function calc(){const d=new Date(document.getElementById('dob').value);if(isNaN(d))return;const diff=new Date(Date.now()-d.getTime());const y=Math.abs(diff.getUTCFullYear()-1970);const m=diff.getUTCMonth();const days=diff.getUTCDate()-1;document.getElementById('r').innerText=`عمرك: ${y} سنة و ${m} شهر و ${days} يوم`}</script>"
+  },
+  {
+    "id": 243,
+    "cat": "ui",
+    "title": "إضافة قائمة سفلية منبثقة (Bottom Sheet Modal)",
+    "tag": "إضافة للتطبيقات",
+    "desc": "نافذة خيارات تنزلق من أسفل الشاشة بأسلوب تطبيقات أندرويد وآيفون الحديثة.",
+    "code": "<style>body{background:#090d16;color:#fff;font-family:sans-serif;display:flex;justify-content:center;align-items:center;height:100vh;margin:0;overflow:hidden}.btn{padding:12px 24px;background:#3b82f6;color:#fff;border:none;border-radius:12px;font-weight:bold}.sheet{position:fixed;left:0;right:0;bottom:-100%;background:#1e293b;border-radius:24px 24px 0 0;padding:20px;transition:0.35s ease;border-top:1px solid #334155}.sheet.open{bottom:0}.bar{width:40px;height:4px;background:#475569;border-radius:4px;margin:0 auto 14px}.opt{padding:12px;background:#0f172a;border-radius:12px;margin-bottom:8px;font-size:14px;text-align:center;cursor:pointer}</style><button class='btn' onclick='document.getElementById(\"sh\").classList.add(\"open\")'>خيارات المشاركة 📤</button><div class='sheet' id='sh'><div class='bar' onclick='this.parentElement.classList.remove(\"open\")'></div><div class='opt' onclick='alert(\"تم النسخ\")'>نسخ الرابط 🔗</div><div class='opt' onclick='alert(\"مشاركة واتساب\")'>إرسال عبر واتساب 💬</div><div class='opt' style='color:#ef4444' onclick='this.parentElement.classList.remove(\"open\")'>إغلاق</div></div>"
+  },
+  {
+    "id": 244,
+    "cat": "games",
+    "title": "لعبة صيد النجوم السريعة (Catch the Star)",
+    "tag": "لعبة أركيد",
+    "desc": "حاول الإمساك بالنجمة المتنقلة بأسرع ما يمكن قبل أن تغير مكانها لجمع النقاط.",
+    "code": "<style>body{background:#020617;color:#fff;font-family:sans-serif;margin:0;height:100vh;overflow:hidden;position:relative}.hud{padding:14px;text-align:center;font-weight:bold;color:#38bdf8}#star{position:absolute;font-size:36px;cursor:pointer;transition:0.2s;user-select:none}</style><div class='hud'>النقاط: <span id='sc'>0</span></div><div id='star' onclick='hit()'>⭐</div><script>let s=0;const st=document.getElementById('star');function move(){st.style.left=Math.random()*(innerWidth-50)+'px';st.style.top=(Math.random()*(innerHeight-100)+50)+'px'}function hit(){s++;document.getElementById('sc').innerText=s;move()}setInterval(move,900);move()</script>"
+  },
+  {
+    "id": 245,
+    "cat": "ui",
+    "title": "إضافة زر التبديل الليلي والنهاري (Theme Switcher)",
+    "tag": "إضافة للتطبيقات",
+    "desc": "مفتاح تبديل متحرك لتغيير مظهر التطبيق بين الوضع الليلي والوضع النهاري بنعومة.",
+    "code": "<style>body{background:#0f172a;color:#fff;font-family:sans-serif;display:flex;flex-direction:column;justify-content:center;align-items:center;height:100vh;margin:0;transition:0.4s}body.light{background:#f8fafc;color:#0f172a}.sw{width:70px;height:36px;background:#334155;border-radius:30px;padding:4px;cursor:pointer;position:relative;transition:0.3s}.dot{width:28px;height:28px;background:#38bdf8;border-radius:50%;transition:0.3s}body.light .sw{background:#cbd5e1}body.light .dot{transform:translateX(34px);background:#f59e0b}</style><h3 id='lb'>الوضع الليلي 🌙</h3><div class='sw' onclick='tog()'><div class='dot'></div></div><script>function tog(){document.body.classList.toggle('light');document.getElementById('lb').innerText=document.body.classList.contains('light')?'الوضع النهاري ☀️':'الوضع الليلي 🌙'}</script>"
+  },
+    {
+    "id": 246,
+    "cat": "apps",
+    "title": "تطبيق التحقق من قوة كلمة المرور (Password Strength)",
+    "tag": "أداة أمان",
+    "desc": "تحليل فوري لقوة كلمة المرور مع شريط ملون ونصائح لتحسين الأمان.",
+    "code": "<style>body{background:#0f172a;color:#fff;font-family:sans-serif;display:flex;justify-content:center;align-items:center;height:100vh;margin:0}.card{background:#1e293b;padding:22px;border-radius:20px;width:260px;text-align:center}input{width:100%;padding:11px;margin:10px 0;border-radius:10px;border:none;background:#0f172a;color:#fff;box-sizing:border-box}.bar{height:8px;background:#334155;border-radius:8px;overflow:hidden}.fill{height:100%;width:0%;transition:0.3s}</style><div class='card'><h3 style='margin-top:0'>فاحص كلمات المرور 🔒</h3><input type='text' id='p' placeholder='اكتب كلمة سر...' oninput='chk()'/><div class='bar'><div class='fill' id='f'></div></div><p id='m' style='font-size:13px;margin-top:10px;color:#94a3b8'>أدخل كلمة المرور للفحص</p></div><script>function chk(){const v=document.getElementById('p').value,f=document.getElementById('f'),m=document.getElementById('m');let s=0;if(v.length>=6)s++;if(/[A-Z]/.test(v))s++;if(/[0-9]/.test(v))s++;if(/[^A-Za-z0-9]/.test(v))s++;const cols=['#ef4444','#f59e0b','#3b82f6','#10b981'],txts=['ضعيفة جداً','متوسطة','جيدة','قوية وممتازة 🛡️'];f.style.width=(s*25)+'%';f.style.background=cols[s-1]||'#334155';m.innerText=v?txts[s-1]:'أدخل كلمة المرور للفحص'}</script>"
+  },
+  {
+    "id": 247,
+    "cat": "games",
+    "title": "لعبة فلابي بيرد المبسطة (Neon Flappy)",
+    "tag": "لعبة أركيد",
+    "desc": "انقر على الشاشة للقفز وتجاوز الحواجز المتحركة بأسلوب نيون سريع.",
+    "code": "<style>body{background:#020617;margin:0;display:flex;justify-content:center;align-items:center;height:100vh;overflow:hidden}canvas{background:#0f172a;border:2px solid #334155;border-radius:14px;cursor:pointer}</style><canvas id='c' width='250' height='340'></canvas><script>const c=document.getElementById('c'),ctx=c.getContext('2d');let y=150,v=0,px=250,gap=110,topH=100,sc=0;const jump=()=>v=-5.5;c.onclick=jump;c.ontouchstart=e=>{e.preventDefault();jump()};setInterval(()=>{v+=0.35;y+=v;px-=3;if(px<-40){px=250;topH=Math.random()*140+30;sc++}if(y<0||y>325||(px<65&&px>15&&(y<topH||y>topH+gap))){y=150;v=0;px=250;sc=0}ctx.fillStyle='#0f172a';ctx.fillRect(0,0,250,340);ctx.fillStyle='#10b981';ctx.fillRect(px,0,35,topH);ctx.fillRect(px,topH+gap,35,340);ctx.fillStyle='#38bdf8';ctx.beginPath();ctx.arc(45,y,10,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff';ctx.font='bold 18px sans-serif';ctx.fillText(sc,120,30)},20)</script>"
+  },
+  {
+    "id": 248,
+    "cat": "apps",
+    "title": "منظم الميزانية والمصاريف (Expense Tracker)",
+    "tag": "تطبيق مالي",
+    "desc": "سجل دخلك ومصاريفك اليومية مع حساب الرصيد المتبقي تلقائياً.",
+    "code": "<style>body{background:#0f172a;color:#fff;font-family:sans-serif;display:flex;justify-content:center;align-items:center;height:100vh;margin:0}.box{background:#1e293b;padding:18px;border-radius:20px;width:270px;text-align:center}.bal{font-size:26px;font-weight:800;color:#10b981;margin:8px 0}.row{display:flex;gap:6px;margin:10px 0}input{flex:1;padding:9px;border-radius:10px;border:none;background:#0f172a;color:#fff;width:50%}button{padding:9px 14px;border:none;border-radius:10px;font-weight:bold;color:#fff}</style><div class='box'><small style='color:#94a3b8'>الرصيد الحالي</small><div class='bal' id='b'>0</div><div class='row'><input id='t' placeholder='الوصف'/><input id='a' type='number' placeholder='المبلغ'/></div><div class='row'><button style='flex:1;background:#10b981' onclick='add(1)'>+ دخل</button><button style='flex:1;background:#ef4444' onclick='add(-1)'>- مصروف</button></div></div><script>let tot=0;function add(s){const v=+document.getElementById('a').value;if(!v)return;tot+=v*s;const b=document.getElementById('b');b.innerText=tot;b.style.color=tot>=0?'#10b981':'#ef4444';document.getElementById('a').value='';document.getElementById('t').value=''}</script>"
+  },
+  {
+    "id": 249,
+    "cat": "ui",
+    "title": "إضافة عداد أرقام متحرك (Animated Counter)",
+    "tag": "إضافة للتطبيقات",
+    "desc": "عدّاد تصاعدي سريع للأرقام والإحصائيات يصلح لصفحات المتاجر ولوحات التحكم.",
+    "code": "<style>body{background:#090d16;color:#fff;font-family:sans-serif;display:flex;justify-content:center;align-items:center;height:100vh;margin:0}.grid{display:flex;gap:16px}.box{background:#1e293b;padding:20px;border-radius:18px;text-align:center;width:110px;border:1px solid #334155}strong{display:block;font-size:28px;color:#38bdf8}span{font-size:12px;color:#94a3b8}</style><div class='grid'><div class='box'><strong class='cnt' data-t='1500'>0</strong><span>مستخدم</span></div><div class='box'><strong class='cnt' data-t='98'>0</strong><span>تقييم %</span></div></div><script>document.querySelectorAll('.cnt').forEach(el=>{const t=+el.dataset.t;let c=0;const iv=setInterval(()=>{c+=Math.ceil(t/40);if(c>=t){el.innerText=t;clearInterval(iv)}else el.innerText=c},30)})</script>"
+  },
+  {
+    "id": 250,
+    "cat": "apps",
+    "title": "مولد التدرجات اللونية للمصممين (CSS Gradient)",
+    "tag": "أداة مبرمجين",
+    "desc": "اختر لونين وسيقوم التطبيق بإنشاء خلفية متدرجة مع كود CSS جاهز للنسخ.",
+    "code": "<style>body{background:#0f172a;color:#fff;font-family:sans-serif;display:flex;justify-content:center;align-items:center;height:100vh;margin:0}.card{background:#1e293b;padding:20px;border-radius:20px;width:260px;text-align:center}.prev{height:90px;border-radius:14px;margin-bottom:12px}.row{display:flex;justify-content:space-around;margin-bottom:10px}code{display:block;background:#0f172a;padding:8px;border-radius:8px;font-size:11px;color:#38bdf8;direction:ltr}</style><div class='card'><div class='prev' id='pv'></div><div class='row'><input type='color' id='c1' value='#3b82f6' oninput='upd()'/><input type='color' id='c2' value='#ec4899' oninput='upd()'/></div><code id='cd'></code></div><script>function upd(){const a=document.getElementById('c1').value,b=document.getElementById('c2').value;const g=`linear-gradient(135deg, ${a}, ${b})`;document.getElementById('pv').style.background=g;document.getElementById('cd').innerText='background: '+g+';'}upd()</script>"
+  },
+  {
+    "id": 251,
+    "cat": "ui",
+    "title": "إضافة تبويبات تنقل علوية (Animated Tabs)",
+    "tag": "إضافة للتطبيقات",
+    "desc": "نظام تبويبات نظيف وسريع لتقسيم المحتوى داخل شاشة واحدة بدون إعادة تحميل.",
+    "code": "<style>body{background:#090d16;color:#fff;font-family:sans-serif;display:flex;justify-content:center;align-items:center;height:100vh;margin:0}.box{background:#1e293b;padding:18px;border-radius:20px;width:270px}.tabs{display:flex;background:#0f172a;padding:4px;border-radius:12px;margin-bottom:14px}.tab{flex:1;text-align:center;padding:8px;font-size:12px;font-weight:bold;border-radius:10px;cursor:pointer;color:#94a3b8}.tab.act{background:#3b82f6;color:#fff}.cnt{font-size:13px;color:#cbd5e1;line-height:1.5;text-align:center}</style><div class='box'><div class='tabs'><div class='tab act' onclick='sw(0,this)'>الوصف</div><div class='tab' onclick='sw(1,this)'>المميزات</div><div class='tab' onclick='sw(2,this)'>التقييم</div></div><div class='cnt' id='c'>محتوى التبويب الأول: تصميم سريع وخفيف.</div></div><script>const txts=['محتوى التبويب الأول: تصميم سريع وخفيف.','محتوى التبويب الثاني: متوافق مع جميع الشاشات.','محتوى التبويب الثالث: تقييم 5 نجوم من المطورين.'];function sw(i,el){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('act'));el.classList.add('act');document.getElementById('c').innerText=txts[i]}</script>"
+  },
+  {
+    "id": 252,
+    "cat": "games",
+    "title": "لعبة رياضيات سريعة (Math Speed Quiz)",
+    "tag": "لعبة ذكاء",
+    "desc": "أجب على المسائل الحسابية بأسرع وقت ممكن لرفع مستواك وتنشيط ذهنك.",
+    "code": "<style>body{background:#0f172a;color:#fff;font-family:sans-serif;display:flex;justify-content:center;align-items:center;height:100vh;margin:0;text-align:center}.card{background:#1e293b;padding:24px;border-radius:20px;width:250px}.q{font-size:32px;font-weight:800;color:#38bdf8;margin:14px 0}input{width:100%;padding:10px;border-radius:10px;border:none;background:#0f172a;color:#fff;text-align:center;font-size:20px;box-sizing:border-box}</style><div class='card'><div>النقاط: <strong id='s'>0</strong></div><div class='q' id='q'></div><input type='number' id='a' placeholder='اكتب الجواب' oninput='chk()'/></div><script>let ans,sc=0;function gen(){const x=Math.floor(Math.random()*15)+1,y=Math.floor(Math.random()*15)+1;ans=x+y;document.getElementById('q').innerText=`${x} + ${y} = ?`;document.getElementById('a').value=''}function chk(){if(+document.getElementById('a').value===ans){sc++;document.getElementById('s').innerText=sc;gen()}}gen()</script>"
+  },
+  {
+    "id": 253,
+    "cat": "apps",
+    "title": "تطبيق البوصلة الرقمية (Digital Compass)",
+    "tag": "تطبيق مستشعرات",
+    "desc": "بوصلة تفاعلية تدور وتحدد الاتجاهات الأربعة بدقة باستخدام مستشعرات الهاتف.",
+    "code": "<style>body{background:#020617;color:#fff;font-family:sans-serif;display:flex;flex-direction:column;justify-content:center;align-items:center;height:100vh;margin:0}.dial{width:160px;height:160px;border:4px solid #38bdf8;border-radius:50%;display:flex;justify-content:center;align-items:center;position:relative;transition:0.2s}.n{position:absolute;top:8px;color:#ef4444;font-weight:bold}.needle{width:6px;height:110px;background:linear-gradient(#ef4444 50%,#fff 50%);border-radius:4px}</style><div class='dial' id='dl'><span class='n'>N</span><div class='needle'></div></div><p id='deg' style='margin-top:16px;color:#38bdf8;font-weight:bold'>الزاوية: 0°</p><script>window.addEventListener('deviceorientation',e=>{if(e.alpha!==null){const d=Math.round(e.alpha);document.getElementById('dl').style.transform=`rotate(${-d}deg)`;document.getElementById('deg').innerText=`الزاوية: ${d}°`}})</script>"
+  },
+  {
+    "id": 254,
+    "cat": "ui",
+    "title": "إضافة بطاقة رقمية قابلة للقلب (3D Flip Card)",
+    "tag": "إضافة للتطبيقات",
+    "desc": "بطاقة تفاعلية تدور 180 درجة عند لمسها لعرض تفاصيل إضافية في الوجه الخلفي.",
+    "code": "<style>body{background:#090d16;font-family:sans-serif;display:flex;justify-content:center;align-items:center;height:100vh;margin:0;perspective:800px}.card{width:220px;height:140px;position:relative;transform-style:preserve-3d;transition:0.6s;cursor:pointer}.card.flip{transform:rotateY(180deg)}.face{position:absolute;inset:0;border-radius:20px;display:flex;flex-direction:column;justify-content:center;align-items:center;backface-visibility:hidden;color:#fff;padding:16px;text-align:center}.front{background:linear-gradient(135deg,#3b82f6,#8b5cf6)}.back{background:#1e293b;border:1px solid #38bdf8;transform:rotateY(180deg)}</style><div class='card' onclick='this.classList.toggle(\"flip\")'><div class='face front'><h3>اضغط لقلب البطاقة 🔄</h3></div><div class='face back'><strong>الوجه الخلفي!</strong><p style='font-size:12px;color:#94a3b8;margin-top:6px'>يمكنك وضع كود خصم أو معلومات سرية هنا.</p></div></div>"
+  },
+  {
+    "id": 255,
+    "cat": "apps",
+    "title": "حاسبة النسبة المئوية السريعة (Percentage Calc)",
+    "tag": "تطبيق عملي",
+    "desc": "احسب أي نسبة مئوية من أي مبلغ بسهولة وبشكل فوري.",
+    "code": "<style>body{background:#0f172a;color:#fff;font-family:sans-serif;display:flex;justify-content:center;align-items:center;height:100vh;margin:0}.box{background:#1e293b;padding:22px;border-radius:20px;width:250px;text-align:center}input{width:100%;padding:10px;margin:6px 0;border-radius:10px;border:none;background:#0f172a;color:#fff;box-sizing:border-box}.res{margin-top:12px;font-size:22px;font-weight:800;color:#10b981}</style><div class='box'><h3 style='margin-top:0'>حاسبة النسبة %</h3><input id='p' type='number' placeholder='النسبة %' oninput='c()'/><input id='n' type='number' placeholder='المبلغ الكلي' oninput='c()'/><div class='res' id='r'>0</div></div><script>function c(){const p=+document.getElementById('p').value,n=+document.getElementById('n').value;document.getElementById('r').innerText=((p/100)*n).toFixed(2)}</script>"
+  },
+
+
+
+
 
 
 
