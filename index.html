@@ -229,7 +229,8 @@
     if (!res.ok) throw new Error('رمز الخطأ: ' + res.status);
     const data = await res.json();
     if (Array.isArray(data) && data.length > 0) {
-      allProjects = data;
+      allProjects = [...defaultProjects, ...data];
+
       localStorage.setItem('cv_projects', JSON.stringify(data));
       document.getElementById('sync-status').innerText = `محدّث (${data.length} كود)`;
       applyFilters();
