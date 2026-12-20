@@ -438,7 +438,7 @@
     "tag": "تطبيق عملي",
     "desc": "احسب أي نسبة مئوية من أي مبلغ بسهولة وبشكل فوري.",
     "code": "<style>body{background:#0f172a;color:#fff;font-family:sans-serif;display:flex;justify-content:center;align-items:center;height:100vh;margin:0}.box{background:#1e293b;padding:22px;border-radius:20px;width:250px;text-align:center}input{width:100%;padding:10px;margin:6px 0;border-radius:10px;border:none;background:#0f172a;color:#fff;box-sizing:border-box}.res{margin-top:12px;font-size:22px;font-weight:800;color:#10b981}</style><div class='box'><h3 style='margin-top:0'>حاسبة النسبة %</h3><input id='p' type='number' placeholder='النسبة %' oninput='c()'/><input id='n' type='number' placeholder='المبلغ الكلي' oninput='c()'/><div class='res' id='r'>0</div></div><script>function c(){const p=+document.getElementById('p').value,n=+document.getElementById('n').value;document.getElementById('r').innerText=((p/100)*n).toFixed(2)}</script>"
-  },
+  }
 
 
 
