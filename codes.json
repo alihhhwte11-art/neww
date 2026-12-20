@@ -30,5 +30,144 @@
     "tag": "واجهة UI",
     "desc": "تصميم بطاقة فيزا بتدرج لوني فخم مع تفاصيل البطاقة.",
     "code": "<style>body{background:#090d16;display:flex;justify-content:center;align-items:center;height:100vh;margin:0;font-family:sans-serif}.visa{width:280px;height:165px;border-radius:20px;background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;padding:20px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 15px 30px rgba(37,99,235,0.4)}.num{font-size:18px;letter-spacing:2px;font-family:monospace}</style><div class='visa'><div style='display:flex;justify-content:space-between'><strong>PRO BANK</strong><span>💳</span></div><div class='num'>4532 •••• •••• 8890</div><div style='display:flex;justify-content:space-between;font-size:12px'><span>AHMED ALI</span><span>12/29</span></div></div>"
+  },
+    {
+    "id": 205,
+    "cat": "games",
+    "title": "لعبة إكس أو (Tic-Tac-Toe X-O)",
+    "tag": "لعبة كاملة",
+    "desc": "لعبة X-O تفاعلية لشخصين مع كشف الفائز تلقائياً وزر إعادة اللعب.",
+    "code": "<style>body{background:#0f172a;color:#fff;font-family:sans-serif;display:flex;flex-direction:column;justify-content:center;align-items:center;height:100vh;margin:0}.grid{display:grid;grid-template-columns:repeat(3,70px);gap:8px;margin:15px 0}.cell{width:70px;height:70px;background:#1e293b;border-radius:12px;display:flex;justify-content:center;align-items:center;font-size:32px;font-weight:bold;cursor:pointer;color:#38bdf8}button{padding:10px 20px;background:#3b82f6;color:#fff;border:none;border-radius:10px;font-weight:bold}</style><h3 id='st'>دور اللاعب: X</h3><div class='grid' id='g'></div><button onclick='init()'>إعادة اللعب</button><script>let b,t,over;function init(){b=Array(9).fill('');t='X';over=false;document.getElementById('st').innerText='دور اللاعب: X';render()}function render(){const g=document.getElementById('g');g.innerHTML='';b.forEach((v,i)=>{const d=document.createElement('div');d.className='cell';d.innerText=v;d.onclick=()=>play(i);g.appendChild(d)})}function play(i){if(b[i]||over)return;b[i]=t;const w=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]].some(c=>c.every(idx=>b[idx]===t));if(w){document.getElementById('st').innerText='الفائز هو: '+t;over=true}else if(!b.includes('')){document.getElementById('st').innerText='تعادل!';over=true}else{t=t==='X'?'O':'X';document.getElementById('st').innerText='دور اللاعب: '+t}render()}init()</script>"
+  },
+  {
+    "id": 206,
+    "cat": "apps",
+    "title": "قائمة المهام اليومية (To-Do List)",
+    "tag": "تطبيق كامل",
+    "desc": "تطبيق لإضافة المهام، تعليمها كمكتملة، وحذفها بسهولة.",
+    "code": "<style>body{background:#0f172a;color:#fff;font-family:sans-serif;display:flex;justify-content:center;align-items:center;height:100vh;margin:0}.app{background:#1e293b;padding:20px;border-radius:20px;width:270px}.row{display:flex;gap:6px;margin-bottom:12px}input{flex:1;padding:10px;border-radius:10px;border:none;background:#0f172a;color:#fff}button{padding:10px 14px;background:#10b981;color:#fff;border:none;border-radius:10px;font-weight:bold}li{background:#0f172a;padding:10px;border-radius:10px;margin-bottom:6px;display:flex;justify-content:space-between;font-size:14px;list-style:none}</style><div class='app'><h3>مهامي اليومية</h3><div class='row'><input id='inp' placeholder='أضف مهمة...'/><button onclick='add()'>+</button></div><ul id='ul' style='padding:0'></ul></div><script>function add(){const v=document.getElementById('inp').value.trim();if(!v)return;const li=document.createElement('li');li.innerHTML=`<span onclick='this.style.textDecoration=\"line-through\"'>${v}</span><span style='color:#ef4444;cursor:pointer' onclick='this.parentElement.remove()'>✕</span>`;document.getElementById('ul').appendChild(li);document.getElementById('inp').value=''}</script>"
+  },
+  {
+    "id": 207,
+    "cat": "apps",
+    "title": "حاسبة مؤشر كتلة الجسم (BMI)",
+    "tag": "تطبيق كامل",
+    "desc": "أداة صحية لحساب الوزن المثالي بناءً على الطول والوزن.",
+    "code": "<style>body{background:#0f172a;color:#fff;font-family:sans-serif;display:flex;justify-content:center;align-items:center;height:100vh;margin:0}.card{background:#1e293b;padding:22px;border-radius:20px;width:260px;text-align:center}input{width:100%;padding:10px;margin:6px 0;border-radius:10px;border:none;background:#0f172a;color:#fff;box-sizing:border-box}button{width:100%;padding:11px;background:#3b82f6;color:#fff;border:none;border-radius:10px;font-weight:bold;margin-top:8px}</style><div class='card'><h3>حاسبة الوزن (BMI)</h3><input id='w' type='number' placeholder='الوزن (كغ)'/><input id='h' type='number' placeholder='الطول (سم)'/><button onclick='calc()'>احسب النتيجة</button><p id='r' style='color:#38bdf8;font-weight:bold;margin-top:12px'></p></div><script>function calc(){const w=+document.getElementById('w').value,h=+document.getElementById('h').value/100;if(!w||!h)return;const bmi=(w/(h*h)).toFixed(1);let s=bmi<18.5?'نحافة':bmi<25?'وزن مثالي':bmi<30?'وزن زائد':'سمنة';document.getElementById('r').innerText=`النتيجة: ${bmi} (${s})`}</script>"
+  },
+  {
+    "id": 208,
+    "cat": "games",
+    "title": "اختبار سرعة النقر (Click Speed)",
+    "tag": "لعبة كاملة",
+    "desc": "كم نقرة تستطيع تحقيقها خلال 5 ثوانٍ فقط؟ تحدٍ سريع وممتع.",
+    "code": "<style>body{background:#090d16;color:#fff;font-family:sans-serif;display:flex;flex-direction:column;justify-content:center;align-items:center;height:100vh;margin:0;text-align:center}.tap{width:140px;height:140px;border-radius:50%;background:linear-gradient(135deg,#ec4899,#8b5cf6);border:none;color:#fff;font-size:20px;font-weight:bold;cursor:pointer;box-shadow:0 10px 25px rgba(236,72,153,0.4)}</style><h3 id='info'>اضغط الدائرة للبدء (5 ثوانٍ)</h3><button class='tap' id='btn' onclick='hit()'>انقر هنا!</button><p id='sc' style='font-size:22px;font-weight:bold;margin-top:15px'>النقرات: 0</p><script>let c=0,active=false,done=false;function hit(){if(done)return;if(!active){active=true;let t=5;const iv=setInterval(()=>{t--;document.getElementById('info').innerText='الوقت المتبقي: '+t+' ث';if(t<=0){clearInterval(iv);done=true;document.getElementById('info').innerText='انتهى الوقت!'}},1000)}c++;document.getElementById('sc').innerText='النقرات: '+c}</script>"
+  },
+  {
+    "id": 209,
+    "cat": "apps",
+    "title": "ساعة رقمية حية (Digital Clock)",
+    "tag": "تطبيق كامل",
+    "desc": "ساعة رقمية أنيقة تعرض الوقت بالثواني والتاريخ بتصميم نيون.",
+    "code": "<style>body{background:#020617;color:#38bdf8;font-family:monospace;display:flex;flex-direction:column;justify-content:center;align-items:center;height:100vh;margin:0}.clk{font-size:42px;font-weight:bold;text-shadow:0 0 20px rgba(56,189,248,0.5)}.dt{color:#94a3b8;font-size:14px;margin-top:8px}</style><div class='clk' id='c'>00:00:00</div><div class='dt' id='d'></div><script>setInterval(()=>{const n=new Date();document.getElementById('c').innerText=n.toLocaleTimeString('en-GB');document.getElementById('d').innerText=n.toLocaleDateString('ar-EG')},1000)</script>"
+  },
+  {
+    "id": 210,
+    "cat": "ui",
+    "title": "شريط تنقل سفلي متحرك (Bottom Nav)",
+    "tag": "واجهة UI",
+    "desc": "قائمة تنقل سفلية لتطبيقات الهواتف مع تأثير تفعيل ناعم للأيقونات.",
+    "code": "<style>body{background:#0f172a;display:flex;justify-content:center;align-items:center;height:100vh;margin:0;font-family:sans-serif}.nav{background:#1e293b;padding:10px 16px;border-radius:24px;display:flex;gap:12px;box-shadow:0 10px 25px rgba(0,0,0,0.3)}.item{padding:10px 16px;border-radius:16px;color:#94a3b8;cursor:pointer;font-weight:bold;font-size:14px;transition:0.3s}.item.act{background:#3b82f6;color:#fff}</style><div class='nav'><div class='item act' onclick='sel(this)'>الرئيسية</div><div class='item' onclick='sel(this)'>البحث</div><div class='item' onclick='sel(this)'>حسابي</div></div><script>function sel(el){document.querySelectorAll('.item').forEach(x=>x.classList.remove('act'));el.classList.add('act')}</script>"
+  },
+    {
+    "id": 211,
+    "cat": "apps",
+    "title": "مسبحة إلكترونية ذكية (Tasbeeh)",
+    "tag": "تطبيق كامل",
+    "desc": "عداد تسبيح رقمي مع تغيير الذكر وحفظ العداد وتصفيره بلمسة.",
+    "code": "<style>body{background:#064e3b;color:#fff;font-family:sans-serif;display:flex;flex-direction:column;justify-content:center;align-items:center;height:100vh;margin:0;text-align:center}.cnt{font-size:64px;font-weight:800;margin:15px 0;color:#34d399}.btn{width:130px;height:130px;border-radius:50%;background:#10b981;border:4px solid #a7f3d0;color:#fff;font-size:20px;font-weight:bold;cursor:pointer}.rst{margin-top:18px;background:rgba(255,255,255,0.15);border:none;color:#fff;padding:8px 18px;border-radius:12px}</style><h3 id='z'>سبحان الله</h3><div class='cnt' id='c'>0</div><button class='btn' onclick='add()'>تسبيح</button><button class='rst' onclick='rst()'>تصفير</button><script>let n=0,z=['سبحان الله','الحمد لله','الله أكبر','أستغفر الله'],i=0;function add(){n++;if(n%33===0){i=(i+1)%z.length;document.getElementById('z').innerText=z[i]}document.getElementById('c').innerText=n}function rst(){n=0;document.getElementById('c').innerText=0}</script>"
+  },
+  {
+    "id": 212,
+    "cat": "apps",
+    "title": "محول الألوان (HEX to RGB)",
+    "tag": "أداة مبرمجين",
+    "desc": "أداة للمصممين والمبرمجين لاختيار أي لون واستخراج كود HEX و RGB فوراً.",
+    "code": "<style>body{background:#0f172a;color:#fff;font-family:sans-serif;display:flex;justify-content:center;align-items:center;height:100vh;margin:0;text-align:center}.box{background:#1e293b;padding:24px;border-radius:20px;width:250px}input[type=color]{width:100%;height:60px;border:none;border-radius:12px;background:none;cursor:pointer}.code{background:#0f172a;padding:10px;border-radius:10px;margin-top:10px;font-family:monospace;color:#38bdf8;font-size:14px}</style><div class='box'><h3>منتقي الألوان</h3><input type='color' id='clr' value='#3b82f6' oninput='upd()'/><div class='code' id='hex'>HEX: #3B82F6</div><div class='code' id='rgb'>RGB: 59, 130, 246</div></div><script>function upd(){const v=document.getElementById('clr').value;document.getElementById('hex').innerText='HEX: '+v.toUpperCase();const r=parseInt(v.substr(1,2),16),g=parseInt(v.substr(3,2),16),b=parseInt(v.substr(5,2),16);document.getElementById('rgb').innerText=`RGB: ${r}, ${g}, ${b}`}</script>"
+  },
+  {
+    "id": 213,
+    "cat": "games",
+    "title": "لعبة الذاكرة السريعة (Memory Cards)",
+    "tag": "لعبة كاملة",
+    "desc": "طابق الرموز المتشابهة بأقل عدد من المحاولات لتنشيط الذاكرة.",
+    "code": "<style>body{background:#0f172a;color:#fff;font-family:sans-serif;display:flex;flex-direction:column;justify-content:center;align-items:center;height:100vh;margin:0}.grid{display:grid;grid-template-columns:repeat(4,55px);gap:8px;margin-top:12px}.c{width:55px;height:55px;background:#3b82f6;border-radius:12px;display:flex;justify-content:center;align-items:center;font-size:24px;cursor:pointer}.open{background:#1e293b}</style><h3>طابق الرموز</h3><div class='grid' id='g'></div><script>const icons=['🚀','🚀','⚡','⚡','🔥','🔥','💎','💎'].sort(()=>Math.random()-0.5);let sel=[];icons.forEach(ic=>{const d=document.createElement('div');d.className='c';d.innerText='؟';d.onclick=()=>{if(sel.length<2&&!d.classList.contains('open')){d.innerText=ic;d.classList.add('open');sel.push({d,ic});if(sel.length===2){setTimeout(()=>{if(sel[0].ic!==sel[1].ic){sel[0].d.innerText='؟';sel[0].d.classList.remove('open');sel[1].d.innerText='؟';sel[1].d.classList.remove('open')}sel=[]},600)}}};document.getElementById('g').appendChild(d)})</script>"
+  },
+  {
+    "id": 214,
+    "cat": "apps",
+    "title": "عداد الكلمات والحروف (Word Counter)",
+    "tag": "تطبيق كامل",
+    "desc": "يحسب عدد الكلمات والحروف في أي نص تكتبه بشكل مباشر وفوري.",
+    "code": "<style>body{background:#0f172a;color:#fff;font-family:sans-serif;display:flex;justify-content:center;align-items:center;height:100vh;margin:0}.box{background:#1e293b;padding:20px;border-radius:20px;width:270px}textarea{width:100%;height:100px;background:#0f172a;color:#fff;border:1px solid #334155;border-radius:12px;padding:10px;box-sizing:border-box;resize:none}.stats{display:flex;justify-content:space-around;margin-top:12px;font-weight:bold;color:#38bdf8}</style><div class='box'><h3 style='margin-top:0'>محلل النصوص</h3><textarea id='t' placeholder='اكتب نصك هنا...' oninput='cnt()'></textarea><div class='stats'><span id='w'>الكلمات: 0</span><span id='c'>الحروف: 0</span></div></div><script>function cnt(){const v=document.getElementById('t').value.trim();document.getElementById('c').innerText='الحروف: '+v.length;document.getElementById('w').innerText='الكلمات: '+(v?v.split(/\\s+/).length:0)}</script>"
+  },
+  {
+    "id": 215,
+    "cat": "ui",
+    "title": "بطاقة ملف شخصي احترافية (Profile UI)",
+    "tag": "واجهة UI",
+    "desc": "بطاقة تعريف للمبرمجين وصناع المحتوى مع إحصائيات وزر متابعة.",
+    "code": "<style>body{background:#090d16;font-family:sans-serif;display:flex;justify-content:center;align-items:center;height:100vh;margin:0}.p{background:#1e293b;color:#fff;width:260px;border-radius:24px;padding:24px;text-align:center;border:1px solid #334155}.av{width:70px;height:70px;border-radius:50%;background:linear-gradient(135deg,#3b82f6,#10b981);margin:0 auto 12px;display:flex;justify-content:center;align-items:center;font-size:30px}.st{display:flex;justify-content:space-around;margin:16px 0;font-size:12px;color:#94a3b8}strong{display:block;color:#fff;font-size:16px}button{width:100%;padding:11px;border:none;border-radius:12px;background:#3b82f6;color:#fff;font-weight:bold}</style><div class='p'><div class='av'>👨‍💻</div><h3 style='margin:0'>مطور تطبيقات</h3><p style='color:#94a3b8;font-size:12px;margin:4px 0'>UI / UX & Web Developer</p><div class='st'><div><strong>45</strong>مشروع</div><div><strong>12K</strong>متابع</div></div><button onclick='this.innerText=\"تمت المتابعة ✓\";this.style.background=\"#10b981\"'>متابعة +</button></div>"
+  },
+  {
+    "id": 216,
+    "cat": "ui",
+    "title": "شاشة تحميل دائرية متوهجة (Neon Loader)",
+    "tag": "CSS Animation",
+    "desc": "حركة تحميل عصرية ناعمة تصلح لشاشات الانتظار في التطبيقات.",
+    "code": "<style>body{background:#020617;display:flex;flex-direction:column;justify-content:center;align-items:center;height:100vh;margin:0;color:#38bdf8;font-family:sans-serif}.spin{width:60px;height:60px;border:5px solid rgba(56,189,248,0.2);border-top-color:#38bdf8;border-radius:50%;animation:s 0.9s linear infinite;margin-bottom:14px}@keyframes s{to{transform:rotate(360deg)}}</style><div class='spin'></div><div>جاري التحميل...</div>"
+  },
+    {
+    "id": 217,
+    "cat": "apps",
+    "title": "تطبيق رسم وتوقيع احترافي (Pro Sketch Pad)",
+    "tag": "تطبيق متكامل",
+    "desc": "لوحة رسم تفاعلية باللمس مع اختيار الألوان، حجم الفرشاة، وتنزيل الرسمة كصورة PNG.",
+    "code": "<style>body{background:#0f172a;color:#fff;font-family:sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;margin:0}canvas{background:#fff;border-radius:16px;touch-action:none;box-shadow:0 10px 30px rgba(0,0,0,0.4)}.bar{display:flex;gap:8px;margin-top:12px;align-items:center}button{padding:8px 14px;border:none;border-radius:10px;font-weight:bold;cursor:pointer}.clr{background:#ef4444;color:#fff}.sv{background:#10b981;color:#fff}</style><canvas id='c' width='280' height='260'></canvas><div class='bar'><input type='color' id='col' value='#2563eb'/><input type='range' id='sz' min='1' max='15' value='4' style='width:80px'/><button class='clr' onclick='ctx.clearRect(0,0,280,260)'>مسح</button><button class='sv' onclick='save()'>حفظ</button></div><script>const c=document.getElementById('c'),ctx=c.getContext('2d');let d=false;ctx.lineCap='round';const pos=e=>{const r=c.getBoundingClientRect(),t=e.touches?e.touches[0]:e;return{x:t.clientX-r.left,y:t.clientY-r.top}};const start=e=>{d=true;ctx.beginPath();const p=pos(e);ctx.moveTo(p.x,p.y)};const move=e=>{if(!d)return;e.preventDefault();ctx.strokeStyle=document.getElementById('col').value;ctx.lineWidth=document.getElementById('sz').value;const p=pos(e);ctx.lineTo(p.x,p.y);ctx.stroke()};c.onmousedown=start;c.onmousemove=move;window.onmouseup=()=>d=false;c.ontouchstart=start;c.ontouchmove=move;c.ontouchend=()=>d=false;function save(){const a=document.createElement('a');a.download='art.png';a.href=c.toDataURL();a.click()}</script>"
+  },
+  {
+    "id": 218,
+    "cat": "games",
+    "title": "لعبة الثعبان الكلاسيكية (Neon Snake)",
+    "tag": "لعبة كاملة",
+    "desc": "لعبة الثعبان بتصميم نيون وأزرار تحكم باللمس للهواتف مع عداد نقاط.",
+    "code": "<style>body{background:#020617;color:#fff;font-family:sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;margin:0}canvas{background:#0f172a;border:2px solid #334155;border-radius:12px}.pad{display:grid;grid-template-columns:repeat(3,48px);gap:6px;margin-top:10px}button{height:44px;background:#1e293b;color:#38bdf8;border:1px solid #334155;border-radius:10px;font-size:18px;font-weight:bold}</style><div style='margin-bottom:6px;font-weight:bold'>النقاط: <span id='sc' style='color:#10b981'>0</span></div><canvas id='cv' width='220' height='220'></canvas><div class='pad'><div></div><button onclick='dir(0,-1)'>▲</button><div></div><button onclick='dir(-1,0)'>◀</button><button onclick='dir(0,1)'>▼</button><button onclick='dir(1,0)'>▶</button></div><script>const cv=document.getElementById('cv'),ctx=cv.getContext('2d');let s=[{x:10,y:10}],f={x:15,y:15},dx=1,dy=0,sc=0;function dir(x,y){if(dx!==-x&&dy!==-y){dx=x;dy=y}}setInterval(()=>{const h={x:(s[0].x+dx+22)%22,y:(s[0].y+dy+22)%22};if(s.some(p=>p.x===h.x&&p.y===h.y)){s=[{x:10,y:10}];sc=0;document.getElementById('sc').innerText=0;return}s.unshift(h);if(h.x===f.x&&h.y===f.y){sc+=10;document.getElementById('sc').innerText=sc;f={x:Math.floor(Math.random()*22),y:Math.floor(Math.random()*22)}}else s.pop();ctx.fillStyle='#0f172a';ctx.fillRect(0,0,220,220);ctx.fillStyle='#ef4444';ctx.fillRect(f.x*10,f.y*10,9,9);ctx.fillStyle='#38bdf8';s.forEach(p=>ctx.fillRect(p.x*10,p.y*10,9,9))},130)</script>"
+  },
+  {
+    "id": 219,
+    "cat": "ui",
+    "title": "خلفية جزيئات تفاعلية (Interactive Particles)",
+    "tag": "جرافيك احترافي",
+    "desc": "محاكاة فيزيائية لشبكة جزيئات مترابطة تتفاعل مع لمسة إصبعك على الشاشة.",
+    "code": "<style>body{margin:0;overflow:hidden;background:#090d16}canvas{display:block}</style><canvas id='c'></canvas><script>const c=document.getElementById('c'),ctx=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;let pts=Array.from({length:45},()=>({x:Math.random()*c.width,y:Math.random()*c.height,vx:(Math.random()-.5)*1.5,vy:(Math.random()-.5)*1.5}));function loop(){ctx.fillStyle='rgba(9,13,22,0.25)';ctx.fillRect(0,0,c.width,c.height);pts.forEach((p,i)=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>c.width)p.vx*=-1;if(p.y<0||p.y>c.height)p.vy*=-1;ctx.fillStyle='#38bdf8';ctx.beginPath();ctx.arc(p.x,p.y,2.5,0,Math.PI*2);ctx.fill();for(let j=i+1;j<pts.length;j++){const d=Math.hypot(p.x-pts[j].x,p.y-pts[j].y);if(d<90){ctx.strokeStyle=`rgba(56,189,248,${1-d/90})`;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(pts[j].x,pts[j].y);ctx.stroke()}}});requestAnimationFrame(loop)}loop()</script>"
+  },
+  {
+    "id": 220,
+    "cat": "apps",
+    "title": "بيانو إلكتروني تفاعلي (Web Audio Synth)",
+    "tag": "تطبيق صوتي",
+    "desc": "آلة بيانو حقيقية تولد النغمات الموسيقية برمجياً بدون أي ملفات صوت خارجية.",
+    "code": "<style>body{background:#0f172a;color:#fff;font-family:sans-serif;display:flex;flex-direction:column;justify-content:center;align-items:center;height:100vh;margin:0}.keys{display:flex;gap:4px;margin-top:15px}.k{width:36px;height:140px;background:#fff;border-radius:0 0 10px 10px;border:none;cursor:pointer;display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px;font-weight:bold;color:#0f172a}.k:active{background:#38bdf8;transform:translateY(3px)}</style><h3>بيانو برمجي 🎹</h3><div class='keys' id='kb'></div><script>const ctx=new(window.AudioContext||window.webkitAudioContext)(),notes=[{n:'C',f:261.6},{n:'D',f:293.7},{n:'E',f:329.6},{n:'F',f:349.2},{n:'G',f:392.0},{n:'A',f:440.0},{n:'B',f:493.9}];notes.forEach(x=>{const b=document.createElement('button');b.className='k';b.innerText=x.n;b.onclick=()=>{const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=x.f;o.type='triangle';o.connect(g);g.connect(ctx.destination);o.start();g.gain.exponentialRampToValueAtTime(0.0001,ctx.currentTime+0.8);o.stop(ctx.currentTime+0.8)};document.getElementById('kb').appendChild(b)})</script>"
+  },
+  {
+    "id": 221,
+    "cat": "ui",
+    "title": "مؤشر قياس السرعة والبيانات (Gauge UI)",
+    "tag": "لوحة تحكم",
+    "desc": "عداد قياس دائري متحرك (Dashboard Gauge) لعرض النسب المئوية والسرعة بأناقة.",
+    "code": "<style>body{background:#090d16;color:#fff;font-family:sans-serif;display:flex;flex-direction:column;justify-content:center;align-items:center;height:100vh;margin:0}.ring{width:150px;height:150px;border-radius:50%;background:conic-gradient(#3b82f6 0%, #1e293b 0%);display:flex;justify-content:center;align-items:center;position:relative}.inner{width:120px;height:120px;background:#090d16;border-radius:50%;display:flex;justify-content:center;align-items:center;font-size:28px;font-weight:800}input{margin-top:20px;width:180px}</style><div class='ring' id='r'><div class='inner' id='v'>65%</div></div><input type='range' min='0' max='100' value='65' oninput='upd(this.value)'/><script>function upd(val){document.getElementById('v').innerText=val+'%';document.getElementById('r').style.background=`conic-gradient(#3b82f6 ${val}%, #1e293b ${val}%)`}upd(65)</script>"
   }
+
+
+
 ]
