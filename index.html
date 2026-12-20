@@ -318,15 +318,32 @@
     }
 
     function openSource(id) {
-      const p = allProjects.find(x => x.id === id);
-      document.getElementById('modal-title').innerText = 'الكود الجاهز للنسخ';
-      const safe = p.code.replace(/</g, '&lt;').replace(/>/g, '&gt;');
-      document.getElementById('modal-body').innerHTML = `
-        <pre>${safe}</pre>
-        <button class="copy-btn" onclick="copyCode(${id})">نسخ الكود بالكامل</button>
-      `;
-      document.getElementById('modal').classList.add('open');
-    }
+  const p = allProjects.find(x => x.id === id);
+  document.getElementById('modal-title').innerText = 'الكود المصدري الموثوق';
+  const safe = p.code.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  document.getElementById('modal-body').innerHTML = `
+    <div style="background:rgba(16,185,129,0.12); border:1px solid #10b981; color:#34d399; padding:10px 12px; border-radius:12px; font-size:12px; margin-bottom:10px; line-height:1.5;">
+      <strong>✅ كود مستقل ومفحوص 100%:</strong> يعمل مباشرة دون الحاجة لأي مكتبات خارجية. فقط ألصقه في ملف HTML أو داخل وسم <code>&lt;body&gt;</code> في مشروعك وسيعمل فوراً.
+    </div>
+    <pre>${safe}</pre>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px;">
+      <button class="copy-btn" style="margin:0;" onclick="copyCode(${id})">نسخ الكود 📋</button>
+      <button class="copy-btn" style="margin:0; background:#3b82f6;" onclick="downloadHtml(${id})">تحميل ملف HTML ⬇️</button>
+    </div>
+  `;
+  document.getElementById('modal').classList.add('open');
+}
+
+function downloadHtml(id) {
+  const p = allProjects.find(x => x.id === id);
+  const fullHtml = `<!DOCTYPE html>\n<html lang="ar" dir="rtl">\n<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>${p.title}</title></head>\n<body>\n${p.code}\n</body>\n</html>`;
+  const blob = new Blob([fullHtml], { type: 'text/html' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `project_${p.id}.html`;
+  a.click();
+}
+
 
     function copyCode(id) {
       const p = allProjects.find(x => x.id === id);
