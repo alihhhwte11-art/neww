@@ -236,6 +236,9 @@
         let visibleCount = 25;
     let uiverseFetched = false;
 
+        let visibleCount = 25;
+    let uiverseFetched = false;
+
     async function syncCloud() {
       // 1. جلب مشاريعك العربية من ملف codes.json
       try {
@@ -250,12 +253,12 @@
         }
       } catch (e) {}
 
-      // 2. سحب آلاف الأكواد الجاهزة من مستودع Uiverse المفتوح المصدر
+      // 2. سحب آلاف الأكواد الجاهزة من مستودع Uiverse الرسمي على GitHub
       if (!uiverseFetched) {
         try {
           const treeRes = await fetch('https://github.com');
           const treeData = await treeRes.json();
-          const htmlFiles = treeData.tree.filter(f => f.path.endsWith('.html')).slice(0, 300);
+          const htmlFiles = treeData.tree.filter(f => f.path.endsWith('.html')).slice(0, 1000);
 
           const uiverseItems = htmlFiles.map((file, idx) => {
             const parts = file.path.split('/');
@@ -278,6 +281,7 @@
         } catch (e) {}
       }
     }
+
 
     function applyFilters() {
       const q = document.getElementById('searchInput').value.toLowerCase();
