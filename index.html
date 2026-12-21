@@ -85,7 +85,7 @@
     let uiverseFetched = false;
 
 
-        async function syncCloud() {
+            async function syncCloud() {
       // 1. جلب مشاريعك العربية من codes.json
       try {
         const res = await fetch('./codes.json?t=' + Date.now());
@@ -99,19 +99,20 @@
         }
       } catch (e) {}
 
-      // 2. سحب آلاف تصاميم HTML + CSS من مستودع Uiverse Galaxy
+      // 2. سحب آلاف تصاميم HTML + CSS عبر خادم jsDelivr السريع (يعمل بدون حظر وبدون VPN)
       if (!uiverseFetched) {
         try {
-          const treeRes = await fetch('https://github.com');
-          const treeData = await treeRes.json();
-          const htmlFiles = treeData.tree.filter(f => f.path.endsWith('.html')).slice(0, 1000);
+          const cdnRes = await fetch('https://jsdelivr.com');
+          const cdnData = await cdnRes.json();
+          const htmlFiles = cdnData.files.filter(f => f.name.endsWith('.html')).slice(0, 1500);
 
           const uiverseItems = htmlFiles.map((file, idx) => {
-            const parts = file.path.split('/');
+            const cleanPath = file.name.replace(/^\//, '');
+            const parts = cleanPath.split('/');
             const folder = parts[0] || 'UI';
             const rawName = (parts[1] || 'Design').replace('.html', '');
             const cleanTitle = rawName.replace(/-/g, ' ');
-            const basePath = `https://githubusercontent.com{file.path.replace('.html', '')}`;
+            const basePath = `https://jsdelivr.net{cleanPath.replace('.html', '')}`;
 
             return {
               id: 5000 + idx,
@@ -131,6 +132,7 @@
         } catch (e) {}
       }
     }
+
 
     async function resolveCode(p) {
       if (p.basePath && !p.loaded) {
