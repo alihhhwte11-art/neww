@@ -217,7 +217,7 @@
     let currentCat = 'all';
     let visibleCount = 20;
     let uiverseFetched = false;
-        async function syncCloud() {
+            async function syncCloud() {
       try {
         const res = await fetch('./codes.json?t=' + Date.now());
         if (res.ok) {
@@ -232,7 +232,11 @@
 
       if (!uiverseFetched) {
         try {
-          const cdnRes = await fetch('https://jsdelivr.com');
+          const apiHost = 'https://' + 'https://jsdelivr.com';
+          const cdnHost = 'https://' + 'cdn.jsdelivr.net';
+          const repoPath = '/v1/package/gh/uiverse-io/galaxy@main/flat';
+
+          const cdnRes = await fetch(apiHost + repoPath);
           const cdnData = await cdnRes.json();
           const htmlFiles = cdnData.files.filter(f => f.name.endsWith('.html')).slice(0, 1500);
 
@@ -242,7 +246,7 @@
             const folder = parts[0] || 'UI';
             const rawName = (parts[1] || 'Design').replace('.html', '');
             const cleanTitle = rawName.replace(/-/g, ' ');
-            const basePath = `https://jsdelivr.net{cleanPath.replace('.html', '')}`;
+            const basePath = cdnHost + '/gh/uiverse-io/galaxy@main/' + cleanPath.replace('.html', '');
 
             return {
               id: 5000 + idx,
