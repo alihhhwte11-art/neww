@@ -182,7 +182,8 @@
           <div class="stat-box"><strong>مجاني</strong><span>مفتوح المصدر</span></div>
         </div>
         <button class="btn btn-get" style="width:100%; margin-bottom:10px;" onclick="shareApp()">مشاركة التطبيق مع صديق 📤</button>
-        <button class="btn btn-try" style="width:100%;" onclick="alert('للطلبات: تواصل معنا عبر صفحة المتجر وسيتم إضافة مشروعك في التحديث القادم!')">اطلب كود مخصص 💡</button>
+        <button class="btn btn-try" style="width:100%;" onclick="openContact()">اطلب كود مخصص 💡</button>
+
       </div>
     </div>
   </div>
@@ -367,6 +368,23 @@
     function runSandbox() { document.getElementById('sb-frame').srcdoc = document.getElementById('sb-code').value; }
     function shareApp() { if (navigator.share) navigator.share({ title: 'CodeVault Pro', text: 'تطبيق رائع للأكواد والمشاريع الجاهزة!', url: location.href }); else alert('انسخ رابط التطبيق وشاركه مع أصدقائك!'); }
     function closeModal() { document.getElementById('modal').classList.remove('open'); }
+function openContact() {
+  const msg = encodeURIComponent("مرحباً، أود طلب كود مخصص لإضافته في تطبيق CodeVault:");
+  document.getElementById('modal-title').innerText = 'اطلب كودك المخصص 💡';
+  document.getElementById('modal-body').innerHTML = `
+    <div style="text-align:center; padding:24px 12px;">
+      <p style="color:#94a3b8; font-size:14px; line-height:1.6; margin-bottom:22px;">
+        اختر وسيلة التواصل المناسبة لك وأرسل فكرة المشروع أو الكود الذي تحتاجه، وسنعمل على برمجته وإضافته للتطبيق!
+      </p>
+      <a href="https://wa.me{msg}" target="_blank" style="display:block; background:#10b981; color:#fff; text-decoration:none; padding:14px; border-radius:14px; font-weight:bold; font-size:15px; margin-bottom:12px; box-shadow:0 6px 18px rgba(16,185,129,0.25);">
+        تواصل عبر واتساب 💬
+      </a>
+      <a href="https://www.instagram.com/la7am_18" target="_blank" style="display:block; background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888); color:#fff; text-decoration:none; padding:14px; border-radius:14px; font-weight:bold; font-size:15px; box-shadow:0 6px 18px rgba(220,39,67,0.25);">
+        تواصل عبر إنستغرام 📸
+      </a>
+    </div>`;
+  document.getElementById('modal').classList.add('open');
+}
 
     applyFilters();
     syncCloud();
