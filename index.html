@@ -150,6 +150,8 @@
     </div>
 
     <div class="container" id="apps-grid"></div>
+<div class="container"><button id="loadMoreBtn" class="btn btn-try" style="width:100%; margin:10px 0 20px; display:none;" onclick="loadMore()">عرض المزيد من الأكواد (آلاف التصاميم) ⬇️</button></div>
+
   </div>
   ;
         <!-- الصفحة 2: الملعب الحر + الأدوات الذكية -->
@@ -231,18 +233,70 @@
     let favorites = JSON.parse(localStorage.getItem('cv_favs') || '[]');
     let currentCat = 'all';
 
+        let visibleCount = 25;
+    let uiverseFetched = false;
+
     async function syncCloud() {
+      // 1. جلب مشاريعك العربية من ملف codes.json
       try {
         const res = await fetch('./codes.json?t=' + Date.now());
-        if (!res.ok) return;
-        const data = await res.json();
-        if (Array.isArray(data) && data.length > 0) {
-          allProjects = [...defaultProjects, ...data];
-          localStorage.setItem('cv_projects', JSON.stringify(data));
-          applyFilters();
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data) && data.length > 0) {
+            allProjects = [...defaultProjects, ...data];
+            localStorage.setItem('cv_projects', JSON.stringify(data));
+            applyFilters();
+          }
         }
       } catch (e) {}
+
+      // 2. سحب آلاف الأكواد الجاهزة من مستودع Uiverse المفتوح المصدر
+      if (!uiverseFetched) {
+        try {
+          const treeRes = await fetch('https://github.com');
+          const treeData = await treeRes.json();
+          const htmlFiles = treeData.tree.filter(f => f.path.endsWith('.html')).slice(0, 300);
+
+          const uiverseItems = htmlFiles.map((file, idx) => {
+            const parts = file.path.split('/');
+            const folder = parts[0] || 'UI';
+            const name = (parts[1] || 'Design').replace('.html', '').replace(/-/g, ' ');
+            return {
+              id: 5000 + idx,
+              cat: 'ui',
+              title: `${name} (${folder})`,
+              tag: 'Uiverse UI',
+              desc: 'تصميم واجهة جاهز ومجاني من مكتبة Uiverse العالمية.',
+              rawUrl: `https://githubusercontent.com{file.path}`,
+              code: `<style>body{background:#090d16;color:#38bdf8;font-family:sans-serif;display:flex;justify-content:center;align-items:center;height:100vh;margin:0;font-size:13px}</style><div>اضغط "تجربة حية" لتحميل التصميم ⚡</div>`
+            };
+          });
+
+          allProjects = [...allProjects, ...uiverseItems];
+          uiverseFetched = true;
+          applyFilters();
+        } catch (e) {}
+      }
     }
+
+    function applyFilters() {
+      const q = document.getElementById('searchInput').value.toLowerCase();
+      let list = currentCat === 'all' ? allProjects : allProjects.filter(p => p.cat === currentCat);
+      if (q) list = list.filter(p => p.title.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q));
+
+      const sliced = list.slice(0, visibleCount);
+      const grid = document.getElementById('apps-grid');
+      grid.innerHTML = sliced.length ? sliced.map(createCardHTML).join('') : '<p style="text-align:center;color:#64748b;padding:30px;">لا توجد نتائج مطابقة</p>';
+
+      const moreBtn = document.getElementById('loadMoreBtn');
+      if (moreBtn) moreBtn.style.display = list.length > visibleCount ? 'flex' : 'none';
+    }
+
+    function loadMore() {
+      visibleCount += 25;
+      applyFilters();
+    }
+
     function goPage(pageId, btn) {
       document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
       document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
@@ -300,18 +354,34 @@
     }
 
     // معاينة حية نظيفة بدون تعديل
-    function openApp(id) {
-      const p = allProjects.find(x => x.id === id);
-      document.getElementById('modal-title').innerText = p.title;
-      document.getElementById('modal-body').innerHTML = `<iframe id="full-frame" style="flex:1; width:100%; border:none; border-radius:16px; background:#fff;"></iframe>`;
-      document.getElementById('modal').classList.add('open');
-      document.getElementById('full-frame').srcdoc = p.code;
+        async function resolveCode(p) {
+      if (p.rawUrl && !p.loaded) {
+        try {
+          const r = await fetch(p.rawUrl);
+          const txt = await r.text();
+          p.code = `<style>body{background:#090d16;display:flex;justify-content:center;align-items:center;height:100vh;margin:0;}</style>` + txt;
+          p.loaded = true;
+        } catch (e) {}
+      }
+      return p.code;
     }
 
-    function openSource(id) {
+    async function openApp(id) {
+      const p = allProjects.find(x => x.id === id);
+      document.getElementById('modal-title').innerText = p.title;
+      document.getElementById('modal-body').innerHTML = `<iframe id="full-frame" style="flex:1; width:100%; border:none; border-radius:16px; background:#090d16;"></iframe>`;
+      document.getElementById('modal').classList.add('open');
+      const code = await resolveCode(p);
+      document.getElementById('full-frame').srcdoc = code;
+    }
+
+    async function openSource(id) {
       const p = allProjects.find(x => x.id === id);
       document.getElementById('modal-title').innerText = 'الكود المصدري الموثوق';
-      const safe = p.code.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      document.getElementById('modal-body').innerHTML = `<p style="text-align:center;padding:30px;color:#38bdf8;">جاري جلب الكود...</p>`;
+      document.getElementById('modal').classList.add('open');
+      const code = await resolveCode(p);
+      const safe = code.replace(/</g, '&lt;').replace(/>/g, '&gt;');
       document.getElementById('modal-body').innerHTML = `
         <div style="background:rgba(16,185,129,0.12); border:1px solid #10b981; color:#34d399; padding:10px 12px; border-radius:12px; font-size:12px; margin-bottom:10px; line-height:1.5;">
           <strong>✅ كود مستقل ومفحوص 100%:</strong> يعمل مباشرة دون مكتبات خارجية. ألصقه داخل وسم <code>&lt;body&gt;</code> في مشروعك وسيعمل فوراً.
@@ -321,8 +391,8 @@
           <button class="copy-btn" onclick="navigator.clipboard.writeText(allProjects.find(x=>x.id===${id}).code).then(()=>alert('تم نسخ الكود ✅'))">نسخ الكود 📋</button>
           <button class="copy-btn" style="background:#3b82f6;" onclick="downloadHtml(${id})">تحميل ملف HTML ⬇️</button>
         </div>`;
-      document.getElementById('modal').classList.add('open');
     }
+
 
     
     function downloadHtml(id) {
