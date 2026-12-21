@@ -217,7 +217,7 @@
     let currentCat = 'all';
     let visibleCount = 20;
     let uiverseFetched = false;
-    async function syncCloud() {
+        async function syncCloud() {
       try {
         const res = await fetch('./codes.json?t=' + Date.now());
         if (res.ok) {
@@ -262,6 +262,7 @@
         } catch (e) {}
       }
     }
+
 
     async function resolveCode(p) {
       if (p.basePath && !p.loaded) {
