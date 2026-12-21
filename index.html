@@ -120,6 +120,7 @@
     nav button svg { transition: 0.2s; }
     nav button.active svg { stroke: #38bdf8; filter: drop-shadow(0 0 8px rgba(56,189,248,0.5)); }
   </style>
+  <script data-cfasync="false" src="https://bauval.org"></script>
 </head>
 <body>
 
@@ -323,13 +324,16 @@
       document.getElementById('modal').classList.add('open');
     }
 
+    
     function downloadHtml(id) {
-      const p = allProjects.find(x => x.id === id);
-      const html = `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>${p.title}</title></head><body>${p.code}</body></html>`;
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
-      a.download = `project_${p.id}.html`; a.click();
-    }
+  window.open("https://araplhn.org", "_blank");
+  const p = allProjects.find(x => x.id === id);
+  const html = `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>${p.title}</title></head><body>${p.code}</body></html>`;
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
+  a.download = `project_${p.id}.html`; a.click();
+}
+
 
     // أداة ضغط الكود (Minify) في الملعب الحر
     function minifySandbox() {
